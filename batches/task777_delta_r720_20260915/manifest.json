@@ -20,7 +20,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-09-15T11:17:01.978695",
-  "row_count": 175,
+  "row_count": 167,
   "rules": [
     "DCL01-C",
     "DCL31-C",
@@ -34,5 +34,22 @@
     "MSC37-C",
     "PRE32-C"
   ],
-  "notes": "Reconstructed during benchmark_adjudication's initial population (2026-09-16) from benchmarking_db's ground_truth.source='task777_delta_r720_20260915'. row_count/projects/codebase_commits/rules were derived from the rows themselves, not declared at adjudication time. aurora_lint_version/aurora_lint_sha are unknown for legacy data -- never recorded per-row."
+  "notes": "Reconstructed during benchmark_adjudication's initial population (2026-09-16) from benchmarking_db's ground_truth.source='task777_delta_r720_20260915'. row_count/projects/codebase_commits/rules were derived from the rows themselves, not declared at adjudication time. aurora_lint_version/aurora_lint_sha are unknown for legacy data -- never recorded per-row.",
+  "superseded_rows": [
+    {
+      "by": "correction-msc13c-ex1-default-initializer-2026-11",
+      "count": 8,
+      "keys": [
+        "curl lib/psl.c:65 MSC13-C",
+        "curl lib/psl.c:66 MSC13-C",
+        "curl lib/vtls/openssl.c:4319 MSC13-C",
+        "curl lib/vtls/openssl.c:4398 MSC13-C",
+        "curl lib/vtls/openssl.c:4762 MSC13-C",
+        "hostap wpa_supplicant/scan.c:1697 MSC13-C",
+        "hostap wpa_supplicant/scan.c:2258 MSC13-C",
+        "hostap wpa_supplicant/scan.c:4065 MSC13-C"
+      ],
+      "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
+    }
+  ]
 }

@@ -22,10 +22,22 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-07-27",
-  "row_count": 100,
+  "row_count": 97,
   "rules": [
     "MSC12-C",
     "MSC13-C"
   ],
-  "notes": "Reconstructed during benchmark_adjudication's initial population (2026-09-16) from benchmarking_db's ground_truth.source='msc12_msc13_precision_audit'. row_count/projects/codebase_commits/rules were derived from the rows themselves, not declared at adjudication time. aurora_lint_version/aurora_lint_sha are unknown for legacy data -- never recorded per-row."
+  "notes": "Reconstructed during benchmark_adjudication's initial population (2026-09-16) from benchmarking_db's ground_truth.source='msc12_msc13_precision_audit'. row_count/projects/codebase_commits/rules were derived from the rows themselves, not declared at adjudication time. aurora_lint_version/aurora_lint_sha are unknown for legacy data -- never recorded per-row.",
+  "superseded_rows": [
+    {
+      "by": "correction-msc13c-ex1-default-initializer-2026-11",
+      "count": 3,
+      "keys": [
+        "curl lib/vtls/schannel.c:368 MSC13-C",
+        "hostap src/crypto/crypto_openssl.c:4365 MSC13-C",
+        "mosquitto client/client_props.c:65 MSC13-C"
+      ],
+      "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
+    }
+  ]
 }

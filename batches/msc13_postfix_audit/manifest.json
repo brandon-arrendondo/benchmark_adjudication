@@ -20,9 +20,47 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-07-27",
-  "row_count": 50,
+  "row_count": 21,
   "rules": [
     "MSC13-C"
   ],
-  "notes": "Reconstructed during benchmark_adjudication's initial population (2026-09-16) from benchmarking_db's ground_truth.source='msc13_postfix_audit'. row_count/projects/codebase_commits/rules were derived from the rows themselves, not declared at adjudication time. aurora_lint_version/aurora_lint_sha are unknown for legacy data -- never recorded per-row."
+  "notes": "Reconstructed during benchmark_adjudication's initial population (2026-09-16) from benchmarking_db's ground_truth.source='msc13_postfix_audit'. row_count/projects/codebase_commits/rules were derived from the rows themselves, not declared at adjudication time. aurora_lint_version/aurora_lint_sha are unknown for legacy data -- never recorded per-row.",
+  "superseded_rows": [
+    {
+      "by": "correction-msc13c-ex1-default-initializer-2026-11",
+      "count": 29,
+      "keys": [
+        "curl lib/cf-ip-happy.c:735 MSC13-C",
+        "curl lib/imap.c:164 MSC13-C",
+        "curl lib/imap.c:509 MSC13-C",
+        "curl lib/rand.c:227 MSC13-C",
+        "curl lib/request.c:178 MSC13-C",
+        "curl lib/tftp.c:904 MSC13-C",
+        "curl lib/vauth/krb5_sspi.c:247 MSC13-C",
+        "curl lib/vtls/rustls.c:153 MSC13-C",
+        "curl lib/ws.c:1248 MSC13-C",
+        "curl tests/libtest/lib1567.c:30 MSC13-C",
+        "curl tests/libtest/lib3010.c:29 MSC13-C",
+        "curl tests/libtest/lib513.c:38 MSC13-C",
+        "curl tests/server/getpart.c:152 MSC13-C",
+        "hostap src/drivers/driver_nl80211.c:14076 MSC13-C",
+        "hostap src/drivers/driver_nl80211_event.c:3274 MSC13-C",
+        "hostap src/fst/fst.c:44 MSC13-C",
+        "hostap wpa_supplicant/dbus/dbus_new_handlers.c:992 MSC13-C",
+        "mosquitto src/handle_connect.c:339 MSC13-C",
+        "raylib src/rmodels.c:2053 MSC13-C",
+        "sqlite ext/fts3/fts3_write.c:5146 MSC13-C",
+        "sqlite ext/fts5/fts5_index.c:5152 MSC13-C",
+        "sqlite ext/fts5/fts5_index.c:5193 MSC13-C",
+        "sqlite ext/fts5/fts5_index.c:8024 MSC13-C",
+        "sqlite ext/intck/test_intck.c:50 MSC13-C",
+        "sqlite src/alter.c:2790 MSC13-C",
+        "sqlite src/os_unix.c:3386 MSC13-C",
+        "sqlite src/test1.c:7325 MSC13-C",
+        "sqlite src/test_bestindex.c:188 MSC13-C",
+        "sqlite src/treeview.c:191 MSC13-C"
+      ],
+      "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
+    }
+  ]
 }

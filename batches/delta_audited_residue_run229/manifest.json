@@ -22,7 +22,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-09-03T14:14:17.652937",
-  "row_count": 157,
+  "row_count": 156,
   "rules": [
     "ARR00-C",
     "ARR36-C",
@@ -60,6 +60,14 @@
         "hostap src/tls/tlsv1_client_write.c:719 ARR00-C"
       ],
       "note": "relabeled or restated by the hostap caller-set re-pass under ADR-0011 (open caller sets in the -rdynamic builds); see that batch's manifest notes"
+    },
+    {
+      "by": "correction-msc13c-ex1-default-initializer-2026-11",
+      "count": 1,
+      "keys": [
+        "hostap src/rsn_supp/wpa.c:394 MSC13-C"
+      ],
+      "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
     }
   ]
 }

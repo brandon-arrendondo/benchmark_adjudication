@@ -1,0 +1,60 @@
+{
+  "batch_id": "correction-msc13c-ex1-default-initializer-2026-11",
+  "work_item_ref": "benchmark_adjudication-2869",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.6.0",
+  "aurora_lint_sha": "8f1c72b11dea613d362558669b79618280a1f707",
+  "projects": [
+    "curl",
+    "hostap",
+    "lua",
+    "mbedtls",
+    "mosquitto",
+    "pureftpd",
+    "raylib",
+    "sel4",
+    "sqlite",
+    "ventoy"
+  ],
+  "codebase_commits": {
+    "curl": "3e198f75861cc2e12daf299689e145949dddd19b",
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6",
+    "lua": "40b76de2d77e66b70a9d4bf989c3f5340919973f",
+    "mbedtls": "068ff080b369adfac81509f9b57b2afabaf82dc5",
+    "mosquitto": "d3ee5c5ca62c0fa4983308c6fff558ee978e878c",
+    "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e",
+    "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589",
+    "sel4": "1326364bc9135d9445d936ebc01e38a402c1f4c6",
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af",
+    "ventoy": "7cbdc5cf69935bcf1f085ae67f40e70ea7e74bae"
+  },
+  "submitted_at": "2026-11-26T17:50:38Z",
+  "row_count": 1857,
+  "rules": [
+    "MSC13-C"
+  ],
+  "verdicts": {
+    "FP": 1857
+  },
+  "corrections": {
+    "TP_to_FP": 1857
+  },
+  "recheck": {
+    "basis": "ruling",
+    "ruling": "MSC13-C/2026-10-07/exceptions as amended 2026-11-25 (rulings at 69e387190d0dae7d5237b87150f8053643c7df00)",
+    "selection": "tool-prompted",
+    "reviewed": 1857,
+    "flipped": 1857,
+    "blind_to_prior_verdict": false,
+    "blind_to_diagnostic": false,
+    "blind_slice": {
+      "seed": 20261125,
+      "reviewed": 60,
+      "disagreed": 1,
+      "blind_to_prior_verdict": true,
+      "blind_to_diagnostic": false
+    }
+  },
+  "notes": "A RULING RELABEL. Every MSC13-C label that was TP at a key aurora-lint stops reporting once it honours MSC13-EX1 (8f1c72b11dea613d362558669b79618280a1f707 against its parent, MSC13-C over the twelve corpora at their pinned commits: 5583 keys removed, none added). Each is a dead store at a declaration whose initializer is a default value as the amended EX1 ruling defines it: zero, NULL, false or {0} (1301), a success code (365), an error code or sentinel (131), or another constant. The labels predate the ruling and did not apply EX1; the labels that did (FP at the same keys, 740) are unchanged. All 1857 initializers were read against the amended EX1; the dead-store fact for each row comes from its earlier TP verdict and aurora-lint's diff; the 60-row blind slice was re-read in full. A seeded stratified sample of 60, across initializer classes (zero or NULL 20, success code 14, sentinel 14, other 12) and projects, was re-read at source blind to the prior verdict: 56 met EX1 as read; one was read as not meeting it, because the window did not show that the failure macro it jumps through assigns the variable first, and three windows were too short or unreadable (UTF-16 source). Those four were then read in full at source, and all four meet EX1. A string or compound literal default is not a default under the ruling; aurora-lint still reports it, and its labels are not part of this batch."
+}

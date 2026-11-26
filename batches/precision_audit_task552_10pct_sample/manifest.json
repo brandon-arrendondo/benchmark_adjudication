@@ -12,7 +12,7 @@
     "sel4": "1326364bc9135d9445d936ebc01e38a402c1f4c6"
   },
   "submitted_at": "2026-08-25",
-  "row_count": 435,
+  "row_count": 433,
   "rules": [
     "API00-C",
     "ARR00-C",
@@ -90,6 +90,15 @@
         "sel4 src/object/untyped.c:26 API00-C"
       ],
       "note": "API00-C verdict reverted FP -> TP by bmdb 1551 (sel4): the FP basis did not end in a real proof under ADR-0011 d9cb04d0; see that batch manifest notes"
+    },
+    {
+      "by": "correction-msc13c-ex1-default-initializer-2026-11",
+      "count": 2,
+      "keys": [
+        "sel4 src/arch/x86/64/kernel/vspace.c:137 MSC13-C",
+        "sel4 src/benchmark/benchmark_track.c:19 MSC13-C"
+      ],
+      "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
     }
   ]
 }
