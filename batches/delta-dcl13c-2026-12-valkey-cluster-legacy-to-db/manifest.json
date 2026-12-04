@@ -1,0 +1,25 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-valkey-cluster-legacy-to-db",
+  "work_item_ref": "benchmarking_db-3042",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "valkey"
+  ],
+  "codebase_commits": {
+    "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
+  },
+  "submitted_at": "2026-12-04T21:11:25Z",
+  "row_count": 141,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 6,
+    "TP": 135
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels: a slice of the in-scope unlabeled DCL13-C keys that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset, sorted by (project, file, line): valkey src/cluster_legacy.c (from line 3601) through src/db.c. Every key was read at source in the pinned checkout (clean, at its pin) and judged at strict under rulings/rules/DCL13-C.md, labelling each key by whether the rule is violated on its line (P/key). FP only where the function writes the pointee directly, through a local alias, by passing an array member of its pointee to a parameter that is not pointer-to-const, by storing the parameter into a non-const pointer that outlives the call, or by returning a writable pointer to or into the pointee; otherwise TP. Writes through a pointer member of the pointee are not writes to it (const is shallow). TP rows whose function is visibly assigned to a function-pointer slot (config interface tables, command table entries, is_valid_fn members) carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. A key naming several parameters is TP if at least one is unmodified, and its reason names each. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
