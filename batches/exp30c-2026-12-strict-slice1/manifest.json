@@ -1,0 +1,27 @@
+{
+  "batch_id": "exp30c-2026-12-strict-slice1",
+  "work_item_ref": "benchmarking_db-3048",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "sel4",
+    "valkey"
+  ],
+  "codebase_commits": {
+    "sel4": "1326364bc9135d9445d936ebc01e38a402c1f4c6",
+    "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
+  },
+  "submitted_at": "2026-12-04T17:12:09Z",
+  "row_count": 108,
+  "rules": [
+    "EXP30-C"
+  ],
+  "verdicts": {
+    "FP": 107,
+    "TP": 1
+  },
+  "recheck": null,
+  "notes": "Labels for EXP30-C keys in sel4 and valkey that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset at the pinned commits. Every key was read at source in the pinned checkout and judged under rulings/rules/EXP30-C.md and principles P/key: by C's sequencing rules per full expression, with indeterminately sequenced calls counted as a pair only when their effects share state, and each label stating whether the rule is violated on its line. Most keys are calls whose arguments call side-effect-free getters, constructors or pure helpers: FP. Some name function calls that are function-like macros expanding to arithmetic, count the unevaluated operand of sizeof as a read, or read a statement block passed to a macro as call arguments: FP. A key that passes an allocating call and a read of errno as arguments of one call is TP. No prior row is edited."
+}
