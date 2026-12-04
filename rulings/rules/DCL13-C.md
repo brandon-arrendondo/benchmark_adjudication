@@ -2,7 +2,7 @@
 
 - **Rule text:** [DCL13-C at 98706f871dd6](https://github.com/cmu-sei/secure-coding-standards/blob/98706f871dd6/content/4.sei-cert-c-coding-standard/08.recommendations/06.declarations-and-initialization-dcl/15.dcl13-c.md) (see
   `rule-text-map.json`).
-- **Ruled:** 2026-09-30; 2026-10-07.
+- **Ruled:** 2026-09-30; 2026-10-07; amended 2026-12-04.
 - **Evidence:** private record `DCL13-C`, papers `5c1753a`.
 - **Our contributions:** this page's text at the pin includes changes
   from the maintainer's merged pull request 163 to
@@ -17,7 +17,12 @@
   body never writes: directly, through an alias, or by passing it to a
   callee whose parameter is not pointer-to-const. An unknown callee
   counts as a write. Storing the parameter into a structure member of
-  non-const pointer type counts as a write. Deterministic.
+  non-const pointer type counts as a write. Amended 2026-12-04, because the
+  labels already read it this way and the text did not say so: the
+  parameter, or a pointer into its pointee, that outlives the call as a
+  pointer to non-const also counts as a write. That covers returning it,
+  and storing it into any object of non-const pointer type that outlives
+  the call, such as a static or file-scope array. Deterministic.
 - **DCL13-C/2026-09-30/shallow, const is shallow.** As in C, a write through
   a pointer member of the pointee is not a write through the parameter,
   while a write to an array or nested-structure member of the pointee is. A
