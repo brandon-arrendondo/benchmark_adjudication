@@ -1,0 +1,25 @@
+{
+  "batch_id": "exp30c-2026-12-strict-slice2",
+  "work_item_ref": "benchmarking_db-3049",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "valkey"
+  ],
+  "codebase_commits": {
+    "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
+  },
+  "submitted_at": "2026-12-04T21:10:33Z",
+  "row_count": 108,
+  "rules": [
+    "EXP30-C"
+  ],
+  "verdicts": {
+    "FP": 102,
+    "TP": 6
+  },
+  "recheck": null,
+  "notes": "Labels for EXP30-C keys in valkey that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset at the pinned commit. Every key was read at source in the pinned checkout and judged under rulings/rules/EXP30-C.md and principles P/key: by C's sequencing rules per full expression, with indeterminately sequenced calls counted as a pair only when their effects share state, and each label stating whether the rule is violated on its line. Most keys are calls whose arguments call side-effect-free getters, allocate fresh storage, or format into distinct buffers: FP. Some count the unevaluated operand of sizeof as a read, or read an assignment from a call whose arguments read the assigned variable as unsequenced: FP. Keys whose arguments pair a call that stores to an object with a call that reads it (a connection's saved error code, errno after an allocating call, a shared random generator) are TP. No prior row is edited."
+}
