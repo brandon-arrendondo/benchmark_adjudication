@@ -1,0 +1,43 @@
+{
+  "batch_id": "wave1-b13-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3053",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "curl",
+    "hostap",
+    "lua",
+    "mbedtls",
+    "mosquitto",
+    "pureftpd",
+    "sel4",
+    "sqlite",
+    "valkey"
+  ],
+  "codebase_commits": {
+    "curl": "3e198f75861cc2e12daf299689e145949dddd19b",
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6",
+    "lua": "40b76de2d77e66b70a9d4bf989c3f5340919973f",
+    "mbedtls": "068ff080b369adfac81509f9b57b2afabaf82dc5",
+    "mosquitto": "d3ee5c5ca62c0fa4983308c6fff558ee978e878c",
+    "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e",
+    "sel4": "1326364bc9135d9445d936ebc01e38a402c1f4c6",
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af",
+    "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
+  },
+  "submitted_at": "2026-12-04T20:58:10Z",
+  "row_count": 149,
+  "rules": [
+    "MSC13-C",
+    "PRE31-C",
+    "STR34-C"
+  ],
+  "verdicts": {
+    "FP": 64,
+    "TP": 85
+  },
+  "recheck": null,
+  "notes": "Wave-1 labels for MSC13-C and STR34-C (keys aurora-lint 20a6d1a3f reports at the strict preset) and PRE31-C (keys it reports at the default preset), each in scope at the pinned commits and unlabeled. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/<rule>.md and the principles at the rulings commit named on each row, labeling each key by whether the rule is violated at it. MSC13-C applies EX1 as amended 2026-11-25: only a constant written as the declaration's initializer is a default value; a read inside a macro invocation, a later declarator, an array dimension or a configuration arm is a read. STR34-C is read with its EX1 option off: plain char is signed under the declared fact, a character value widened without conversion to unsigned char is reported, and a line with no such widening is not. PRE31-C counts every compilable arm of the macro's own definition, including arms that evaluate the argument zero times, and treats an unproven call as a side effect; PRE31-C keys at POSIX macros the project does not define (FD_SET, FD_ISSET) are held out of this batch until the library scope is ruled on. No prior row is edited."
+}
