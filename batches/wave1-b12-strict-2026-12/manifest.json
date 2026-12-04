@@ -1,0 +1,38 @@
+{
+  "batch_id": "wave1-b12-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3052",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "curl",
+    "hostap",
+    "libcrc",
+    "mosquitto",
+    "sqlite",
+    "valkey"
+  ],
+  "codebase_commits": {
+    "curl": "3e198f75861cc2e12daf299689e145949dddd19b",
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6",
+    "libcrc": "7719e2112a9a960b1bba130d02bebdf58e8701f1",
+    "mosquitto": "d3ee5c5ca62c0fa4983308c6fff558ee978e878c",
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af",
+    "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
+  },
+  "submitted_at": "2026-12-04T17:02:19Z",
+  "row_count": 143,
+  "rules": [
+    "ARR36-C",
+    "ARR37-C",
+    "EXP43-C",
+    "FLP34-C"
+  ],
+  "verdicts": {
+    "FP": 133,
+    "TP": 10
+  },
+  "recheck": null,
+  "notes": "Wave-1 labels for FLP34-C, EXP43-C, ARR36-C and ARR37-C: the in-scope keys aurora-lint 20a6d1a3f reports at the strict preset (run sqc-0.7.0-20a6d1a3f-strict) at the pinned commits and that had no label. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/<rule>.md at the rulings commit named on each row. FLP34-C is judged on the pinned text, which covers floating-to-integer conversion, floating demotion and integer-to-floating conversion: an integer of at most 64 bits converted to float or double is in range by its type (FP); a long double demoted to float with no bound to float's range is TP, IEC 60559 not being declared. Where a flagged line also holds an unflagged floating-to-integer conversion with no range proof, the key is labeled by the line (TP, confidence medium, P/location), since the key names the line and rule, not the construct. EXP43-C: restrict is taken from the prototype in scope, variadic arguments are never restrict, and overlap is decided by byte range. ARR36-C: no key's operands are proven to address different objects. ARR37-C: each pointer addresses an allocated array of several elements. No prior row is edited."
+}
