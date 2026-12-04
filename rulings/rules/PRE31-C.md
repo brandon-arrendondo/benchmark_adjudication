@@ -2,7 +2,7 @@
 
 - **Rule text:** [PRE31-C at 98706f871dd6](https://github.com/cmu-sei/secure-coding-standards/blob/98706f871dd6/content/4.sei-cert-c-coding-standard/03.rules/17.preprocessor-pre/3.pre31-c.md) (see
   `rule-text-map.json`).
-- **Ruled:** 2026-09-27; 2026-10-07.
+- **Ruled:** 2026-09-27; 2026-10-07; amended 2026-12-04.
 - **Evidence:** private record `PRE31-C`, papers `5c1753a`.
 - **Differs by preset:** yes, at default
   (PRE31-C/2026-09-27/unproven-calls). Pedantic equals strict
@@ -20,7 +20,12 @@
   invocation only where a `#define` says so (E2). Of the library, only
   the argument of `assert` and the stream argument of `getc`, `putc`,
   `getwc` and `putwc` are in scope, since C11 7.1.4 requires other
-  library macros to evaluate each argument exactly once. Evaluations are
+  library macros to evaluate each argument exactly once. Amended
+  2026-12-04, because C11 7.1.4 covers only the C library: a macro of
+  another library the project declares, such as POSIX, is judged by its
+  specification, and otherwise by its definition in the declared headers.
+  POSIX makes `FD_CLR`, `FD_ISSET`, `FD_SET` and `FD_ZERO` undefined when
+  an argument has a side effect, so they are in scope. Evaluations are
   counted per occurrence; operands of `sizeof`, `typeof` and a `_Generic`
   controlling expression are not evaluations. Every arm a file defines
   is judged.
