@@ -124,6 +124,15 @@ recorded amendment with its reason, in the rule's file here.
 A finding sits where the violation actually occurs; related sites may be
 secondary locations (2026-10-07).
 
+## P/key: a label judges the key, not the flagged construct
+
+Ruled 2026-12-04: a label states whether the rule is violated at its key
+(project, commit, file, line, rule), whatever construct the tool named.
+When the tool flags a harmless construct on a line that also holds a real
+violation of the same rule, the key is TP, and its `reason` names the real
+construct. A line with no violation of the rule is FP, including when the
+tool names a construct that is not there.
+
 ## P/suggestions: remediation follows the project's edition
 
 A suggestion must exist in the project's declared or detected C standard
