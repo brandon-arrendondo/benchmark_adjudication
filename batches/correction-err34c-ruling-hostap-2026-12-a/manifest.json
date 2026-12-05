@@ -1,0 +1,35 @@
+{
+  "batch_id": "correction-err34c-ruling-hostap-2026-12-a",
+  "work_item_ref": "benchmarking_db-3064",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "hostap"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
+  },
+  "submitted_at": "2026-12-05T15:11:30Z",
+  "row_count": 127,
+  "rules": [
+    "ERR34-C"
+  ],
+  "verdicts": {
+    "TP": 127
+  },
+  "corrections": {
+    "FP_to_TP": 127
+  },
+  "recheck": {
+    "basis": "ruling",
+    "ruling": "ERR34-C/2026-10-07/disposition, resolution and scanf (rulings at 4e522444704cfc77ea63c45ccf4d89e6e0d754ca)",
+    "selection": "targeted",
+    "reviewed": 127,
+    "flipped": 127,
+    "blind_to_prior_verdict": false,
+    "blind_to_diagnostic": true
+  },
+  "notes": "A RULING RELABEL of carried-forward hostap ERR34-C labels. Every ERR34-C FP label in hostap was carried forward from hostap_full_audit_0.4.169 with no rulings commit; it predates the ERR34-C rulings of 2026-10-07. Each label in this batch rested on a test or use of the result after the call: a range or sentinel test of the value atoi returned, its use only as a truth value, later code handling the value, or a test of the sscanf return value. Under ERR34-C/2026-10-07/disposition a call to atoi, or a scanf-family call whose format has an integer or floating conversion, is the finding; none of those is an exception under the ruling or the rule's text, and a matching count from sscanf does not detect an out-of-range conversion. Each key was re-read at source in the pinned checkout (clean, at its pin) and judged under rulings/rules/ERR34-C.md and P/key: each line holds a call to the C library atoi (hostap declares no atoi of its own, and no macro renames one), or an sscanf whose literal format has a numeric conversion; no key is in a preprocessor arm no configuration compiles. Every key reviewed flips to TP; no FP keeps its verdict. The keys are the ERR34-C FP labels of hostap_full_audit_0.4.169 sorted by (file, line) and split in two; this batch holds part a, and correction-err34c-ruling-hostap-2026-12-b the other part. hostap_full_audit_0.4.169 lists each key under superseded_rows, with its row_count decremented by as many. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
