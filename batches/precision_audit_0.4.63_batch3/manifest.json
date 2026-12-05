@@ -12,7 +12,7 @@
     "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589"
   },
   "submitted_at": "2026-06-23T15:35:46.549195",
-  "row_count": 448,
+  "row_count": 446,
   "rules": [
     "API00-C",
     "API07-C",
@@ -150,6 +150,15 @@
         "raylib src/rcore.c:2023 FIO50-C"
       ],
       "note": "retired from the CERT C oracle: FIO50-C/FIO51-C are CERT C++ ids, removed from aurora-lint at 9aace3a3; row archived, verdict unchanged; see retire-cert-cpp-ids-fio50-fio51-bmdb2229"
+    },
+    {
+      "by": "correction-err34c-carried-fp-2026-12-b",
+      "count": 2,
+      "keys": [
+        "raylib src/rcore.c:3590 ERR34-C",
+        "raylib src/rcore.c:3593 ERR34-C"
+      ],
+      "note": "FP->TP: carried-forward ERR34-C label whose basis is not an exception under the 2026-10-07 ruling; see correction-err34c-carried-fp-2026-12-b's manifest"
     }
   ]
 }

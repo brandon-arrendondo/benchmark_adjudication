@@ -12,7 +12,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-06-14T18:15:55.904371+00:00",
-  "row_count": 1134,
+  "row_count": 1132,
   "rules": [
     "API00-C",
     "API02-C",
@@ -425,6 +425,15 @@
         "sqlite src/resolve.c:96 EXP34-C"
       ],
       "note": "EXP34-C verdict corrected FP -> TP: the carried-forward FP predates the 2026-10-07 rulings and its basis (an open caller set, an assert, an earlier dereference, an unchecked allocation or an unproven invariant) is not proof under EXP34-C/2026-10-07/presets; see that batch's manifest notes"
+    },
+    {
+      "by": "correction-err34c-carried-fp-2026-12-b",
+      "count": 2,
+      "keys": [
+        "sqlite ext/misc/vtablog.c:248 ERR34-C",
+        "sqlite ext/misc/vtablog.c:250 ERR34-C"
+      ],
+      "note": "FP->TP: carried-forward ERR34-C label whose basis is not an exception under the 2026-10-07 ruling; see correction-err34c-carried-fp-2026-12-b's manifest"
     }
   ]
 }

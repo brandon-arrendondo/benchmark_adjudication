@@ -12,7 +12,7 @@
     "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e"
   },
   "submitted_at": "2026-09-15T20:13:00.348340",
-  "row_count": 139,
+  "row_count": 136,
   "rules": [
     "API07-C",
     "ARR00-C",
@@ -77,6 +77,16 @@
         "pureftpd puredb/src/puredb_write.c:64 FIO51-C"
       ],
       "note": "retired from the CERT C oracle: FIO50-C/FIO51-C are CERT C++ ids, removed from aurora-lint at 9aace3a3; row archived, verdict unchanged; see retire-cert-cpp-ids-fio50-fio51-bmdb2229"
+    },
+    {
+      "by": "correction-err34c-carried-fp-2026-12-b",
+      "count": 3,
+      "keys": [
+        "pureftpd src/ftpd.c:970 ERR34-C",
+        "pureftpd src/ftpd.c:6039 ERR34-C",
+        "pureftpd src/log_ldap.c:43 ERR34-C"
+      ],
+      "note": "FP->TP: carried-forward ERR34-C label whose basis is not an exception under the 2026-10-07 ruling; see correction-err34c-carried-fp-2026-12-b's manifest"
     }
   ]
 }

@@ -12,7 +12,7 @@
     "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589"
   },
   "submitted_at": "2026-06-23T15:59:12.460073",
-  "row_count": 490,
+  "row_count": 480,
   "rules": [
     "API00-C",
     "API02-C",
@@ -101,6 +101,23 @@
         "raylib src/rtext.c:435 EXP34-C"
       ],
       "note": "EXP34-C verdict corrected FP -> TP: the carried-forward FP predates the 2026-10-07 rulings and its basis (an open caller set, an assert, an earlier dereference, an unchecked allocation or an unproven invariant) is not proof under EXP34-C/2026-10-07/presets; see that batch's manifest notes"
+    },
+    {
+      "by": "correction-err34c-carried-fp-2026-12-b",
+      "count": 10,
+      "keys": [
+        "raylib src/rtext.c:2605 ERR34-C",
+        "raylib src/rtext.c:2628 ERR34-C",
+        "raylib src/rtext.c:2704 ERR34-C",
+        "raylib src/rtext.c:2858 ERR34-C",
+        "raylib src/rtext.c:2865 ERR34-C",
+        "raylib src/rtext.c:2872 ERR34-C",
+        "raylib src/rtext.c:2924 ERR34-C",
+        "raylib src/rtext.c:2931 ERR34-C",
+        "raylib src/rtext.c:2938 ERR34-C",
+        "raylib src/rtext.c:2945 ERR34-C"
+      ],
+      "note": "FP->TP: carried-forward ERR34-C label whose basis is not an exception under the 2026-10-07 ruling; see correction-err34c-carried-fp-2026-12-b's manifest"
     }
   ]
 }

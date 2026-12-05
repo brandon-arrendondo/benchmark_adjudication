@@ -1,0 +1,39 @@
+{
+  "batch_id": "correction-err34c-carried-fp-2026-12-b",
+  "work_item_ref": "benchmarking_db-3064",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "n/a",
+  "aurora_lint_sha": "0000000000000000000000000000000000000000",
+  "projects": [
+    "pureftpd",
+    "raylib",
+    "sqlite"
+  ],
+  "codebase_commits": {
+    "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e",
+    "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589",
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
+  },
+  "submitted_at": "2026-12-05T15:15:26Z",
+  "row_count": 23,
+  "rules": [
+    "ERR34-C"
+  ],
+  "verdicts": {
+    "TP": 23
+  },
+  "corrections": {
+    "FP_to_TP": 23
+  },
+  "recheck": {
+    "basis": "ruling",
+    "ruling": "ERR34-C/2026-10-07 disposition, resolution and scanf, and P/key (rulings at 4e522444704cfc77ea63c45ccf4d89e6e0d754ca)",
+    "selection": "census",
+    "reviewed": 24,
+    "flipped": 23,
+    "blind_to_prior_verdict": false,
+    "blind_to_diagnostic": false
+  },
+  "notes": "A RULING RECHECK of every carried-forward ERR34-C FP label outside hostap (hostap is rechecked separately). The labels predate the 2026-10-07 ruling and carry no rulings commit. Each key was read at source in the pinned checkout: the call was resolved to its declaration (no project defines its own atoi, atof or sscanf) and each scanf-family format's conversions were read. A range or truth test of the result, a checked sscanf return, a trusted or command-line argument, a pre-validated token and an advisory reading are not exceptions under the ruling, so those labels are relabeled TP, and the batch that first labeled each lists it under superseded_rows. The one label whose format has only a %[ conversion is a real exception and keeps FP."
+}
