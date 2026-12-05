@@ -12,7 +12,7 @@
     "mbedtls": "068ff080b369adfac81509f9b57b2afabaf82dc5"
   },
   "submitted_at": "2026-09-14T17:32:48.190170",
-  "row_count": 6882,
+  "row_count": 6868,
   "rules": [
     "API00-C",
     "API01-C",
@@ -1789,6 +1789,27 @@
         "mbedtls library/x509write_crt.c:438 MSC13-C"
       ],
       "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
+    },
+    {
+      "by": "correction-msc13c-condition-store-2026-12",
+      "count": 14,
+      "keys": [
+        "mbedtls library/ccm.c:62 MSC13-C",
+        "mbedtls library/entropy.c:412 MSC13-C",
+        "mbedtls library/hmac_drbg.c:161 MSC13-C",
+        "mbedtls library/hmac_drbg.c:177 MSC13-C",
+        "mbedtls library/pkcs7.c:207 MSC13-C",
+        "mbedtls library/pkparse.c:206 MSC13-C",
+        "mbedtls library/rsa.c:255 MSC13-C",
+        "mbedtls library/rsa.c:267 MSC13-C",
+        "mbedtls library/x509.c:847 MSC13-C",
+        "mbedtls library/x509_crl.c:347 MSC13-C",
+        "mbedtls library/x509_crl.c:392 MSC13-C",
+        "mbedtls library/x509_crt.c:1112 MSC13-C",
+        "mbedtls library/x509_csr.c:317 MSC13-C",
+        "mbedtls library/x509_csr.c:419 MSC13-C"
+      ],
+      "note": "FP->TP: a value stored inside a condition and never read, re-judged under the MSC13-C ruling and P/key; see correction-msc13c-condition-store-2026-12's manifest"
     }
   ]
 }
