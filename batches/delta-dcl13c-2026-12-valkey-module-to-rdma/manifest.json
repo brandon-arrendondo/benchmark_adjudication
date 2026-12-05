@@ -1,0 +1,25 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-valkey-module-to-rdma",
+  "work_item_ref": "benchmarking_db-3045",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "valkey"
+  ],
+  "codebase_commits": {
+    "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
+  },
+  "submitted_at": "2026-12-05T15:07:08Z",
+  "row_count": 140,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 19,
+    "TP": 121
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels: a slice of the in-scope unlabeled DCL13-C keys that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset, sorted by (project, file, line): valkey src/module.c (from line 11267) through src/rdma.c, including src/modules/lua. Every key was read at source in the pinned checkout (clean, at its pin) and judged at strict under rulings/rules/DCL13-C.md, labelling each key by whether the rule is violated on its line (P/key). FP only where the function writes the pointee directly, through a local alias, by passing the parameter, an alias of it or an array member of its pointee to a parameter that is not pointer-to-const, by storing the parameter into a non-const pointer member or into any non-const pointer object that outlives the call, or by returning a writable pointer to or into the pointee (the DCL13-C amendment of 2026-12-04: a pointer into the pointee that outlives the call as a pointer to non-const counts as a write); otherwise TP. Writes through a pointer member of the pointee are not writes to it (const is shallow). Module API functions registered through REGISTER_API are converted to void * and stored in a dictionary; that is not a function-pointer slot, so they carry no interface-fixed tag. TP rows whose function is visibly assigned to a function-pointer slot (scan callbacks passed to dbScan and hashtableScan, Lua debugger command handlers, the scripting engine methods table, the pubsub type tables) carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. A key is TP when any pointer parameter of the function declared at that line could be const-qualified, whichever parameter the tool named (P/key); the reason names that parameter. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
