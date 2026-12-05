@@ -1,0 +1,24 @@
+{
+  "batch_id": "wave1-pre31c-fdset-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3059",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "pureftpd"
+  ],
+  "codebase_commits": {
+    "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e"
+  },
+  "submitted_at": "2026-12-05T12:18:09Z",
+  "row_count": 4,
+  "rules": [
+    "PRE31-C"
+  ],
+  "verdicts": {
+    "TP": 4
+  },
+  "recheck": null,
+  "notes": "Wave-1 labels for PRE31-C keys at POSIX FD_SET and FD_ISSET invocations in pureftpd, held out of wave1-b13-strict-2026-12 until the library scope was ruled on. aurora-lint 20a6d1a3f reports these keys at the default preset, and each is in scope at the pinned commit and had no label. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/PRE31-C.md as amended 2026-12-04: a macro of another library the project declares is judged by that library's specification, and POSIX makes the FD_* macros undefined when an argument has side effects. Each argument is a static volatile int, so reading it is a volatile access. No prior row is edited."
+}
