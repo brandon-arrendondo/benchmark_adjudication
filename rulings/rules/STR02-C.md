@@ -2,7 +2,7 @@
 
 - **Rule text:** [STR02-C at 98706f871dd6](https://github.com/cmu-sei/secure-coding-standards/blob/98706f871dd6/content/4.sei-cert-c-coding-standard/08.recommendations/04.characters-and-strings-str/04.str02-c.md) at the pinned commit (see
   `rule-text-map.json`).
-- **Ruled:** 2026-10-07; 2026-10-09.
+- **Ruled:** 2026-10-07; 2026-10-09; 2026-11-30.
 - **Evidence:** private record `STR02-C`, papers `5c1753a`.
 - **Differs by preset:** yes, in all three (STR02-C/2026-10-07/presets).
 
@@ -25,10 +25,17 @@
     documented functions that execute SQL text, prepare calls included,
     resolved by declaration; other engines are declared sinks (E14 tier
     2).
+  - LDAP directories (amended 2026-11-30): a built-in table of the
+    OpenLDAP calls that take a search filter (`ldap_search`,
+    `ldap_search_s`, `ldap_search_st`, `ldap_search_ext`,
+    `ldap_search_ext_s`), resolved by declaration, the filter argument
+    being the sink. The sources and the credited sanitizations are those
+    of the SQL sinks. A filter is text an interpreter reads, the page's
+    complex subsystem, as an SQL statement is.
   - Third-party components: declared sinks only (tier 2). Undeclared,
     that class does not run and the rule says so.
-  - Not sinks: library loading, LDAP and file-name sinks, and format
-    strings (FIO30-C's).
+  - Not sinks: library loading and file-name sinks, and format strings
+    (FIO30-C's). LDAP filters were listed here until 2026-11-30.
   - Credited sanitizations: an allowlist over the value, by replacement
     or by a test whose failure leaves the path; `"--"` before the value
     in an `exec*` argument list; a parameterized query (no sink is
@@ -56,16 +63,16 @@
   not credited for it.
 - **STR02-C/2026-10-07/presets, the form per preset.**
   - default: narrowed. The library sinks of the first three classes
-    only. Taint only where a path from a source is shown; parameters are
-    not presumed, under the named option
+    and the LDAP table only. Taint only where a path from a source is
+    shown; parameters are not presumed, under the named option
     `str02_parameter_taint_presumed` (E8, off). Any constant allowlist is
     credited, and any dominating test of the value whose failure leaves
     the path, as a named option and a declared unsound place (a length
     check is not a content check). The `-` option (STR02-C/2026-10-07/6).
-  - strict: as written, over the four classes as bounded above: every
-    tainted value (sources, and presumed parameters) reaching a library
-    or declared sink on some path without a credited sanitization; one
-    finding per sink call.
+  - strict: as written, over the four classes and LDAP as bounded
+    above: every tainted value (sources, and presumed parameters)
+    reaching a library or declared sink on some path without a credited
+    sanitization; one finding per sink call.
   - pedantic: stricter. Every non-literal string reaching a sink,
     whatever its origin (files, directory entries, query results,
     computed strings), credited only by an allowlist within `ok_chars`
