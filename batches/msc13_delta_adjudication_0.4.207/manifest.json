@@ -20,7 +20,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-08-15T09:38:08.993666",
-  "row_count": 664,
+  "row_count": 625,
   "rules": [
     "MSC13-C"
   ],
@@ -1088,6 +1088,52 @@
         "sqlite ext/misc/randomjson.c:173 MSC13-C"
       ],
       "note": "FP->TP: a value stored inside a condition and never read, re-judged under the MSC13-C ruling and P/key; see correction-msc13c-condition-store-2026-12's manifest"
+    },
+    {
+      "by": "restate-kept-fp-msc13c-err34c-2026-12",
+      "count": 39,
+      "keys": [
+        "lua ltm.c:93 MSC13-C",
+        "sqlite ext/fts3/fts3.c:4167 MSC13-C",
+        "sqlite ext/fts3/fts3.c:4168 MSC13-C",
+        "sqlite ext/fts3/fts3.c:4169 MSC13-C",
+        "sqlite ext/fts3/fts3.c:4170 MSC13-C",
+        "sqlite ext/fts3/fts3.c:4171 MSC13-C",
+        "sqlite ext/fts3/fts3_write.c:733 MSC13-C",
+        "sqlite ext/repair/checkfreelist.c:167 MSC13-C",
+        "sqlite ext/rtree/rtree.c:2637 MSC13-C",
+        "sqlite ext/session/sqlite3session.c:5350 MSC13-C",
+        "sqlite ext/session/sqlite3session.c:5351 MSC13-C",
+        "sqlite src/analyze.c:1909 MSC13-C",
+        "sqlite src/analyze.c:1971 MSC13-C",
+        "sqlite src/backup.c:255 MSC13-C",
+        "sqlite src/btree.c:6853 MSC13-C",
+        "sqlite src/date.c:1121 MSC13-C",
+        "sqlite src/json.c:3580 MSC13-C",
+        "sqlite src/json.c:3581 MSC13-C",
+        "sqlite src/pager.c:1308 MSC13-C",
+        "sqlite src/pager.c:1310 MSC13-C",
+        "sqlite src/pager.c:1314 MSC13-C",
+        "sqlite src/pager.c:1315 MSC13-C",
+        "sqlite src/pager.c:1621 MSC13-C",
+        "sqlite src/pager.c:1622 MSC13-C",
+        "sqlite src/pager.c:1633 MSC13-C",
+        "sqlite src/pager.c:1740 MSC13-C",
+        "sqlite src/pager.c:1741 MSC13-C",
+        "sqlite src/pager.c:1742 MSC13-C",
+        "sqlite src/pager.c:1743 MSC13-C",
+        "sqlite src/pager.c:6566 MSC13-C",
+        "sqlite src/vdbe.c:1731 MSC13-C",
+        "sqlite src/vdbe.c:3223 MSC13-C",
+        "sqlite src/vdbe.c:3919 MSC13-C",
+        "sqlite src/vdbe.c:4037 MSC13-C",
+        "sqlite src/vdbe.c:5693 MSC13-C",
+        "sqlite src/vdbe.c:9006 MSC13-C",
+        "sqlite src/vdbe.c:9035 MSC13-C",
+        "sqlite src/where.c:418 MSC13-C",
+        "sqlite src/whereexpr.c:1404 MSC13-C"
+      ],
+      "note": "MSC13-C FP restated on its construct basis, no verdict change: some path reads the stored value before the next write or the end of its scope (MSC13-C/2026-10-07/disposition); see restate-kept-fp-msc13c-err34c-2026-12's manifest"
     }
   ]
 }

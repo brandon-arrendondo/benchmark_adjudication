@@ -28,7 +28,7 @@
     "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
   },
   "submitted_at": "2026-12-04T20:58:10Z",
-  "row_count": 149,
+  "row_count": 140,
   "rules": [
     "MSC13-C",
     "PRE31-C",
@@ -39,5 +39,23 @@
     "TP": 85
   },
   "recheck": null,
-  "notes": "Wave-1 labels for MSC13-C and STR34-C (keys aurora-lint 20a6d1a3f reports at the strict preset) and PRE31-C (keys it reports at the default preset), each in scope at the pinned commits and unlabeled. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/<rule>.md and the principles at the rulings commit named on each row, labeling each key by whether the rule is violated at it. MSC13-C applies EX1 as amended 2026-11-25: only a constant written as the declaration's initializer is a default value; a read inside a macro invocation, a later declarator, an array dimension or a configuration arm is a read. STR34-C is read with its EX1 option off: plain char is signed under the declared fact, a character value widened without conversion to unsigned char is reported, and a line with no such widening is not. PRE31-C counts every compilable arm of the macro's own definition, including arms that evaluate the argument zero times, and treats an unproven call as a side effect; PRE31-C keys at POSIX macros the project does not define (FD_SET, FD_ISSET) are held out of this batch until the library scope is ruled on. No prior row is edited."
+  "notes": "Wave-1 labels for MSC13-C and STR34-C (keys aurora-lint 20a6d1a3f reports at the strict preset) and PRE31-C (keys it reports at the default preset), each in scope at the pinned commits and unlabeled. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/<rule>.md and the principles at the rulings commit named on each row, labeling each key by whether the rule is violated at it. MSC13-C applies EX1 as amended 2026-11-25: only a constant written as the declaration's initializer is a default value; a read inside a macro invocation, a later declarator, an array dimension or a configuration arm is a read. STR34-C is read with its EX1 option off: plain char is signed under the declared fact, a character value widened without conversion to unsigned char is reported, and a line with no such widening is not. PRE31-C counts every compilable arm of the macro's own definition, including arms that evaluate the argument zero times, and treats an unproven call as a side effect; PRE31-C keys at POSIX macros the project does not define (FD_SET, FD_ISSET) are held out of this batch until the library scope is ruled on. No prior row is edited.",
+  "superseded_rows": [
+    {
+      "by": "restate-kept-fp-msc13c-err34c-2026-12",
+      "count": 9,
+      "keys": [
+        "mbedtls library/ecdsa.c:730 MSC13-C",
+        "mbedtls library/ecdsa.c:787 MSC13-C",
+        "mbedtls library/ecdsa.c:788 MSC13-C",
+        "pureftpd src/ftpd.c:159 MSC13-C",
+        "pureftpd src/ftpd.c:1230 MSC13-C",
+        "pureftpd src/ftpd.c:1344 MSC13-C",
+        "pureftpd src/ftpd.c:2025 MSC13-C",
+        "pureftpd src/ftpd.c:5600 MSC13-C",
+        "sqlite src/tokenize.c:515 MSC13-C"
+      ],
+      "note": "MSC13-C FP restated on its construct basis, no verdict change: some path reads the stored value before the next write or the end of its scope (MSC13-C/2026-10-07/disposition); see restate-kept-fp-msc13c-err34c-2026-12's manifest"
+    }
+  ]
 }

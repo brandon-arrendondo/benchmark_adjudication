@@ -12,7 +12,7 @@
     "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
   },
   "submitted_at": "2026-07-28",
-  "row_count": 28665,
+  "row_count": 28656,
   "rules": [
     "API00-C",
     "API01-C",
@@ -2936,6 +2936,22 @@
         "hostap wpa_supplicant/wifi_display.c:370 ERR34-C"
       ],
       "note": "ERR34-C verdict FP -> TP: an atoi call, or a scanf-family call with a numeric conversion, is the finding under ERR34-C/2026-10-07/disposition; a range test, truth-value use or return-value test after the call is not an exception"
+    },
+    {
+      "by": "restate-kept-fp-msc13c-err34c-2026-12",
+      "count": 9,
+      "keys": [
+        "hostap src/ap/dpp_hostapd.c:1281 MSC13-C",
+        "hostap src/drivers/driver_nl80211.c:974 MSC13-C",
+        "hostap src/p2p/p2p.c:1064 MSC13-C",
+        "hostap src/tls/libtommath.c:1632 MSC13-C",
+        "hostap src/tls/libtommath.c:1633 MSC13-C",
+        "hostap src/tls/libtommath.c:1634 MSC13-C",
+        "hostap src/tls/libtommath.c:1641 MSC13-C",
+        "hostap src/tls/libtommath.c:1646 MSC13-C",
+        "hostap wpa_supplicant/dpp_supplicant.c:1933 MSC13-C"
+      ],
+      "note": "MSC13-C FP restated on its construct basis, no verdict change: some path reads the stored value before the next write or the end of its scope (MSC13-C/2026-10-07/disposition); see restate-kept-fp-msc13c-err34c-2026-12's manifest"
     }
   ]
 }

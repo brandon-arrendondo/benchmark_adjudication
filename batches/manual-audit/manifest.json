@@ -12,7 +12,7 @@
     "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e"
   },
   "submitted_at": "2026-08-19T20:51:49.864751",
-  "row_count": 214,
+  "row_count": 212,
   "rules": [
     "API02-C",
     "API07-C",
@@ -82,6 +82,15 @@
         "pureftpd src/log_pgsql.c:414 MSC13-C"
       ],
       "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
+    },
+    {
+      "by": "restate-kept-fp-msc13c-err34c-2026-12",
+      "count": 2,
+      "keys": [
+        "pureftpd src/log_mysql.c:455 MSC13-C",
+        "pureftpd src/log_pgsql.c:532 MSC13-C"
+      ],
+      "note": "MSC13-C FP restated on its construct basis, no verdict change: some path reads the stored value before the next write or the end of its scope (MSC13-C/2026-10-07/disposition); see restate-kept-fp-msc13c-err34c-2026-12's manifest"
     }
   ]
 }

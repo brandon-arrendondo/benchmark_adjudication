@@ -1,0 +1,46 @@
+{
+  "batch_id": "restate-kept-fp-msc13c-err34c-2026-12",
+  "work_item_ref": "benchmarking_db-3067",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "hostap",
+    "lua",
+    "mbedtls",
+    "pureftpd",
+    "raylib",
+    "sqlite"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6",
+    "lua": "40b76de2d77e66b70a9d4bf989c3f5340919973f",
+    "mbedtls": "068ff080b369adfac81509f9b57b2afabaf82dc5",
+    "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e",
+    "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589",
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
+  },
+  "submitted_at": "2026-12-06T16:36:18Z",
+  "row_count": 128,
+  "rules": [
+    "ERR34-C",
+    "MSC13-C"
+  ],
+  "verdicts": {
+    "FP": 128
+  },
+  "corrections": {
+    "FP_restated": 128
+  },
+  "recheck": {
+    "basis": "ruling",
+    "ruling": "MSC13-C/2026-10-07/disposition and ERR34-C/2026-10-07/scanf, with P/key (rulings at 4e522444704cfc77ea63c45ccf4d89e6e0d754ca)",
+    "selection": "targeted",
+    "reviewed": 128,
+    "flipped": 0,
+    "blind_to_prior_verdict": false,
+    "blind_to_diagnostic": true
+  },
+  "notes": "A RULING RESTATEMENT, no verdict change. Two ruling rechecks kept FP labels whose reasons predate the rulings and carried no rulings commit: the MSC13-C recheck of carried-forward FP labels at a store inside a condition (correction-msc13c-condition-store-2026-12) kept every row where some path reads the stored value, and the ERR34-C recheck outside hostap (correction-err34c-carried-fp-2026-12-b) kept raylib src/rtext.c:2620. Their verdicts were right, but several MSC13-C reasons rested on the comparison in the condition reading the value, which MSC13-C/2026-10-07/disposition does not accept: the comparison uses the assignment expression's value, and a store is reported only when no path reads the object before the next write or the end of its scope. The ERR34-C reason said only \"advisory\". The MSC13-C keys are exactly the rows that recheck reviewed and kept, from its selection list. Each key was re-read at source in the pinned checkout (clean, at its pin) and each reason now names the construct-level basis: for MSC13-C, the read that follows the store on some path (a later operand of the same condition, the branch the condition selects, the code after a goto label, the statement after the condition or after the enclosing loop, or the loop test), with its line; for ERR34-C, that %[ is the format's only conversion (ERR34-C/2026-10-07/scanf). Every row keeps FP; each batch that first labelled one lists it under superseded_rows, with its row_count decremented by as many. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}

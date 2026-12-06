@@ -22,7 +22,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-07-27",
-  "row_count": 97,
+  "row_count": 96,
   "rules": [
     "MSC12-C",
     "MSC13-C"
@@ -38,6 +38,14 @@
         "mosquitto client/client_props.c:65 MSC13-C"
       ],
       "note": "MSC13-C verdict TP -> FP: a default initializer every path overwrites before any read is MSC13-EX1, as the rule's EX1 ruling states (amended 2026-11-25)"
+    },
+    {
+      "by": "restate-kept-fp-msc13c-err34c-2026-12",
+      "count": 1,
+      "keys": [
+        "hostap src/tls/libtommath.c:1756 MSC13-C"
+      ],
+      "note": "MSC13-C FP restated on its construct basis, no verdict change: some path reads the stored value before the next write or the end of its scope (MSC13-C/2026-10-07/disposition); see restate-kept-fp-msc13c-err34c-2026-12's manifest"
     }
   ]
 }

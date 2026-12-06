@@ -12,7 +12,7 @@
     "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589"
   },
   "submitted_at": "2026-06-23T15:59:12.460073",
-  "row_count": 480,
+  "row_count": 479,
   "rules": [
     "API00-C",
     "API02-C",
@@ -118,6 +118,14 @@
         "raylib src/rtext.c:2945 ERR34-C"
       ],
       "note": "FP->TP: carried-forward ERR34-C label whose basis is not an exception under the 2026-10-07 ruling; see correction-err34c-carried-fp-2026-12-b's manifest"
+    },
+    {
+      "by": "restate-kept-fp-msc13c-err34c-2026-12",
+      "count": 1,
+      "keys": [
+        "raylib src/rtext.c:2620 ERR34-C"
+      ],
+      "note": "ERR34-C FP restated on its construct basis, no verdict change: the format has no integer or floating conversion (ERR34-C/2026-10-07/scanf); see restate-kept-fp-msc13c-err34c-2026-12's manifest"
     }
   ]
 }
