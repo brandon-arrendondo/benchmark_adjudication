@@ -1,0 +1,24 @@
+{
+  "batch_id": "wave2-b02-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3082",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "hostap"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
+  },
+  "submitted_at": "2026-12-07T12:36:59Z",
+  "row_count": 129,
+  "rules": [
+    "PRE31-C"
+  ],
+  "verdicts": {
+    "TP": 129
+  },
+  "recheck": null,
+  "notes": "Wave-2 labels for PRE31-C at strict: a slice of the in-scope hostap keys that aurora-lint 20a6d1a3f reports at the strict preset and not at default, and that had no label, src/common/dpp_tcp.c through src/crypto/tls_gnutls.c. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/PRE31-C.md, labeled by whether the rule is violated at the key. Each key is a wpa_printf call, which src/utils/wpa_debug.h defines as an empty macro under CONFIG_NO_STDOUT_DEBUG, so that arm evaluates none of its arguments. A key is TP where an argument has a side effect at strict: a call that writes state, or a library call with no definition in the scan, which is not proven free of side effects. No prior row is edited."
+}
