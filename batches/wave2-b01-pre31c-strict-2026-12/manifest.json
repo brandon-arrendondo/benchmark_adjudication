@@ -17,9 +17,9 @@
     "PRE31-C"
   ],
   "verdicts": {
-    "FP": 8,
-    "TP": 121
+    "FP": 9,
+    "TP": 120
   },
   "recheck": null,
-  "notes": "Wave-2 labels for PRE31-C keys in hostap that aurora-lint 20a6d1a3f reports at the strict preset only. Each key is in scope at the pinned commit and had no label. Every key was read at source in the pinned checkout. Each was judged at strict under rulings/rules/PRE31-C.md and the principles, at the rulings commit named on each row, and labeled by whether the rule is violated at it. The logging macros wpa_printf, wpa_dbg, wpa_msg, wpa_msg_ctrl and hostapd_logger each have an arm in src/utils/wpa_debug.h that evaluates every argument zero times, so each is unsafe at strict. An argument is a side effect when it calls a function shown to have one or one not proven free of side effects. The unproven calls include library functions that return a static buffer, functions with no definition in the scanned files, and the bswap calls that the byte-order macros in src/utils/common.h reach on their BSD and RTEMS arms. An argument whose only call is a helper that does nothing but return a string literal is not a side effect. No prior row is edited."
+  "notes": "Wave-2 labels for PRE31-C keys in hostap that aurora-lint 20a6d1a3f reports at the strict preset only. Each key is in scope at the pinned commit and had no label. Every key was read at source in the pinned checkout. Each was judged at strict under rulings/rules/PRE31-C.md and the principles, at the rulings commit named on each row, and labeled by whether the rule is violated at it. The logging macros wpa_printf, wpa_dbg, wpa_msg, wpa_msg_ctrl and hostapd_logger each have an arm in src/utils/wpa_debug.h that evaluates every argument zero times, so each is unsafe at strict. An argument is a side effect when it calls a function shown to have one or one not proven free of side effects. The unproven calls include library functions that return a static buffer, functions with no definition in the scanned files, and the bswap calls that the byte-order macros in src/utils/common.h reach on their BSD and RTEMS arms. A bare errno argument is read by its C library specification as an lvalue, which is no side effect. An argument whose only call is a helper that does nothing but return a string literal is not a side effect. No prior row is edited."
 }
