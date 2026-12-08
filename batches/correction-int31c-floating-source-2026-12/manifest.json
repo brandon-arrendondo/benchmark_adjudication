@@ -1,0 +1,38 @@
+{
+ "batch_id": "correction-int31c-floating-source-2026-12",
+ "work_item_ref": "benchmarking_db-3090",
+ "requested_by": "coordinator",
+ "adjudicator": "claude-opus-5.5",
+ "aurora_lint_version": "0.7.0",
+ "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+ "projects": [
+  "raylib"
+ ],
+ "codebase_commits": {
+  "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589"
+ },
+ "submitted_at": "2026-12-08T13:56:28Z",
+ "row_count": 12,
+ "rules": [
+  "FLP34-C",
+  "INT31-C"
+ ],
+ "verdicts": {
+  "FP": 6,
+  "TP": 6
+ },
+ "corrections": {
+  "TP_to_FP": 3,
+  "FP_restated": 3
+ },
+ "recheck": {
+  "basis": "ruling",
+  "ruling": "INT31-C/2026-10-07/presets (floating sources are FLP34-C's) and FLP34-C/2026-10-07/form, with P/key (rulings at 4e522444704cfc77ea63c45ccf4d89e6e0d754ca)",
+  "selection": "census",
+  "reviewed": 633,
+  "flipped": 3,
+  "blind_to_prior_verdict": false,
+  "blind_to_diagnostic": true
+ },
+ "notes": "A RULING CORRECTION. FLP34-C, not INT31-C, owns floating-to-integer conversions (INT31-C/2026-10-07/presets; rulings/rules/FLP34-C.md, Related rulings). Every INT31-C label on main was re-read at source in its pinned checkout (each clean, at its pin), with the operand types of the judged conversion resolved to their declarations. Six labels, all raylib, judge a conversion whose source has floating type; no other INT31-C label does. Each of the six becomes FP for INT31-C with a reason naming the floating operand and its declaration; the batches that first labelled them list them under superseded_rows, with row_count decremented by as many. The same six keys gain FLP34-C labels judged under FLP34-C/2026-10-07/form: a floating-to-integer conversion not proven in range, with a guard credited only if it also excludes NaN. Four convert float parameters of exported functions with no clamp (high confidence); two divide by the browser device pixel ratio with no check (medium confidence). Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
