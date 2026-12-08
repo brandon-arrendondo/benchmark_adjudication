@@ -1,0 +1,36 @@
+{
+  "batch_id": "correction-pre31c-debug-arms-sqlite-2026-12",
+  "work_item_ref": "benchmarking_db-3098",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "sqlite"
+  ],
+  "codebase_commits": {
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
+  },
+  "submitted_at": "2026-12-08T15:13:09Z",
+  "row_count": 12,
+  "rules": [
+    "PRE31-C"
+  ],
+  "verdicts": {
+    "FP": 11,
+    "TP": 1
+  },
+  "corrections": {
+    "TP_to_FP": 11,
+    "TP_restated": 1
+  },
+  "recheck": {
+    "basis": "merit",
+    "selection": "census",
+    "reviewed": 16,
+    "flipped": 11,
+    "blind_to_prior_verdict": false,
+    "blind_to_diagnostic": true
+  },
+  "notes": "A MERIT RECHECK of PRE31-C labels in sqlite. It corrects assert-shaped TP labels in regions where the argument is always evaluated, and restates one testcase reason. PRE31-C/2026-09-27/zero-evaluation makes an invocation unsafe only through an arm that skips or repeats the argument. At the sqlite pin, src/sqliteInt.h defines NDEBUG unless SQLITE_DEBUG is defined, and undefines it whenever SQLITE_DEBUG is defined, before it includes <assert.h>. So in a file that includes it, an assert (or VVA_ONLY, which is X unless NDEBUG) inside an #ifdef SQLITE_DEBUG block is never compiled with NDEBUG set. An assert inside an #ifndef NDEBUG block is compiled only with NDEBUG undefined, provided <assert.h> was last included with NDEBUG in the same state. In both shapes the argument is evaluated exactly once, so the zero-evaluation basis the earlier labels gave does not hold, and no other arm of the macro applies. This is the basis of the existing FP labels at src/pragma.c:2366 and src/upsert.c:43.\n\nSELECTION, a census defined by shape and not by the prior verdict's correctness. Every sqlite PRE31-C row on main was screened at the pinned checkout for a preprocessor region on its line's #if stack that names SQLITE_DEBUG, NDEBUG, SQLITE_COVERAGE_TEST or VVA; that matched 15 TP rows. Each was read at source, with the region's extent, its #else arms and the file's include chain to <assert.h>. The one row whose reason gave the testcase condition wrongly was added, making 16 reviewed.\n\nFLIPPED TP -> FP, 11 rows. #ifdef SQLITE_DEBUG: src/where.c 1838, 1847, 1857 and 1862 (block at 1828), src/btree.c 554 (block at 540) and 5486 (block at 5471, before its #else), and src/vdbeaux.c 4314 (VVA_ONLY, block at 4283). #ifndef NDEBUG: src/main.c 347 (block at 338), src/btmutex.c 164 and 165 (block at 154), and ext/fts3/fts3_write.c 1938 (block at 1935). fts3_write.c does not include sqliteInt.h. ext/fts3/fts3Int.h defines NDEBUG only when SQLITE_DEBUG is undefined, and the file includes <assert.h> again at line 24, with nothing changing NDEBUG after it.\n\nKEPT TP after the read, 4 rows. ext/fts5/fts5_index.c 3016 and 4158, inside #ifdef SQLITE_DEBUG: fts5 includes neither sqliteInt.h nor any other header that couples NDEBUG to SQLITE_DEBUG, so a build may define both and the assert arm that drops the argument compiles. ext/recover/sqlite3recover.c 318, under #if SQLITE_THREADSAFE+0>=1 && defined(SQLITE_DEBUG): it has the same coupling gap, since it includes only sqlite3recover.h, sqlite3.h and <assert.h>. src/mutex_w32.c 336, an OSTRACE inside #ifdef SQLITE_DEBUG in a Windows-only file: the region always selects OSTRACE's live arm, `if( sqlite3OSTrace ) sqlite3DebugPrintf X`, which evaluates the argument only on some paths and is unsafe under the same ruling. Its reason already says \"once or not at all\".\n\nRESTATED, verdict unchanged, 1 row: src/alter.c 1181. Its reason gave testcase's live condition as SQLITE_COVERAGE_TEST or SQLITE_MUTATION_TEST. src/sqliteInt.h at the pin says SQLITE_COVERAGE_TEST or SQLITE_DEBUG. The row is not in a DEBUG-only region, so the empty arm still compiles and it stays TP.\n\nMECHANICS. Each corrected row carries this batch's source, the rulings commit, and a construct-level reason naming the region and the NDEBUG handling. The four source manifests get superseded_rows records and row_count decrements. The CSV went through a csv round trip verified byte-stable beforehand, with no duplicate keys and LF line ends. Liveness was not re-verified: these are existing keys corrected where they sit, and no scan was run. Wave-2 rows not yet on main already follow this reading. Counting basis: distinct (project, commit, file, line, rule) keys. No precision or recall claim is made."
+}
