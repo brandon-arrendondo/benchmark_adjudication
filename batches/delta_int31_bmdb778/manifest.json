@@ -22,7 +22,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-09-08T10:21:53.082359",
-  "row_count": 76,
+  "row_count": 73,
   "rules": [
     "INT31-C"
   ],
@@ -62,6 +62,16 @@
         "hostap src/crypto/crypto_openssl.c:766 INT31-C"
       ],
       "note": "verdict reverted FP -> TP by the bmdb 1554 -rdynamic re-pass (ADR-0011 6b28c8d7): the function is non-static and linked into wpa_supplicant, so its caller set is open and the in-tree call-site basis does not hold"
+    },
+    {
+      "by": "correction-int31c-floating-source-2026-12",
+      "count": 3,
+      "keys": [
+        "raylib src/platforms/rcore_web.c:1527 INT31-C",
+        "raylib src/platforms/rcore_web.c:1528 INT31-C",
+        "raylib src/rtextures.c:1909 INT31-C"
+      ],
+      "note": "FP restated: INT31-C label at a floating-to-integer conversion, which FLP34-C owns (INT31-C/2026-10-07/presets); see correction-int31c-floating-source-2026-12's manifest"
     }
   ]
 }
