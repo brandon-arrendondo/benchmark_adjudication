@@ -1,0 +1,25 @@
+{
+  "batch_id": "wave2-b07-pre31c-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3093",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "hostap"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
+  },
+  "submitted_at": "2026-12-08T13:02:41Z",
+  "row_count": 128,
+  "rules": [
+    "PRE31-C"
+  ],
+  "verdicts": {
+    "FP": 7,
+    "TP": 121
+  },
+  "recheck": null,
+  "notes": "Wave-2 labels for PRE31-C keys in hostap that aurora-lint 20a6d1a3f reports at the strict preset only. Each key is in scope at the pinned commit and had no label. Every key was read at source in the pinned checkout. Each was judged at strict under rulings/rules/PRE31-C.md and the principles, at the rulings commit named on each row, and labeled by whether the rule is violated at it. wpa_printf, wpa_dbg, wpa_msg and wpa_msg_global each have an arm in src/utils/wpa_debug.h, under CONFIG_NO_STDOUT_DEBUG or CONFIG_NO_WPA_MSG, that evaluates every argument zero times, so each is unsafe at strict. An argument is a side effect when it calls a function shown to have one or one not proven free of side effects. The unproven calls here are library functions with no definition in the scanned files, and the bswap calls that the byte-order macros in src/utils/common.h reach on their BSD and RTEMS arms; the byte-order rows are labeled at medium confidence. A project helper that writes a buffer, its own static one or the caller's, has a side effect. A bare errno argument is not a side effect, since C11 7.5p2 makes errno a modifiable lvalue; a key whose only flagged argument is errno is FP, and a line that also calls strerror stays TP on strerror. An argument whose only call is a helper that does nothing but return string literals is not a side effect, and its key is FP when no other argument on the line has one. No prior row is edited."
+}
