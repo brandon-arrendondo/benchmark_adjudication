@@ -1,0 +1,25 @@
+{
+  "batch_id": "wave2-b11-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3099",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "sqlite"
+  ],
+  "codebase_commits": {
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
+  },
+  "submitted_at": "2026-12-08T15:19:49Z",
+  "row_count": 131,
+  "rules": [
+    "PRE31-C"
+  ],
+  "verdicts": {
+    "FP": 13,
+    "TP": 118
+  },
+  "recheck": null,
+  "notes": "Wave-2 labels for PRE31-C keys in sqlite that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset but not at the default preset, that are in scope at the pinned commit, and that are unlabeled. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/PRE31-C.md and principle P/key, at the rulings commit named on each row; each key is labeled by whether the rule is violated at it. Each OS and build arm was judged on its own.\n\nEvery compilable arm of the macro's own definition counts. That includes assert under NDEBUG; testcase outside coverage and debug builds; OSTRACE outside trace builds; the mutex macros that src/mutex.h defines as nothing under SQLITE_MUTEX_OMIT; ALWAYS, which is (1) under SQLITE_OMIT_AUXILIARY_SAFETY_CHECKS; SQLITE_WITHIN, whose third operand is evaluated only when the first comparison holds; and pcache1EnterMutex/pcache1LeaveMutex, which are asserts when SQLITE_THREADSAFE is 0.\n\nAn unproven call is a side effect, on the arm that reaches it. That covers:\n- a call through a function pointer, directly or through a project helper (sqlite's configured mutex methods, the pcache2 methods, a file's pMethods, the Windows system-call table);\n- a C library call (strcmp, strlen);\n- under SQLITE_OMIT_WSD, the sqlite3_wsd_find call that GLOBAL makes for every read of sqlite3GlobalConfig, pcache1 and other GLOBAL objects, a function the application supplies.\nKeys that rest only on that GLOBAL call are labeled at medium confidence.\n\nA key is FP where no compilable arm drops or repeats an argument with a side effect:\n- an assert inside an #ifndef NDEBUG block always evaluates its argument;\n- under SQLITE_MUTEX_OMIT, sqlite3MutexAlloc is itself a constant;\n- in src/pager.c, pager_pagehash under SQLITE_CHECK_PAGES only reads.\nNo prior row is edited."
+}
