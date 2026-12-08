@@ -13,7 +13,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-10-02T11:52:52Z",
-  "row_count": 136,
+  "row_count": 132,
   "rules": [
     "PRE31-C"
   ],
@@ -43,6 +43,17 @@
         "sqlite src/vdbe.c:9290 PRE31-C"
       ],
       "note": "PRE31-C re-derived under Brandon 2026-10-02 PRE31-C ruling (a) (a C library call is an unknown call under the strict, freestanding reading); see pre31-ruling-2026-a01's manifest notes"
+    },
+    {
+      "by": "correction-pre31c-debug-arms-sqlite-2026-12",
+      "count": 4,
+      "keys": [
+        "sqlite src/main.c:347 PRE31-C",
+        "sqlite src/where.c:1838 PRE31-C",
+        "sqlite src/where.c:1857 PRE31-C",
+        "sqlite src/where.c:1862 PRE31-C"
+      ],
+      "note": "PRE31-C verdict corrected TP -> FP by correction-pre31c-debug-arms-sqlite-2026-12: the assert (or VVA_ONLY) sits in an #ifdef SQLITE_DEBUG or #ifndef NDEBUG block, where NDEBUG is never defined, so the argument is always evaluated exactly once; see that batch manifest notes"
     }
   ]
 }

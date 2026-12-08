@@ -28,7 +28,7 @@
     "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
   },
   "submitted_at": "2026-12-04T20:58:10Z",
-  "row_count": 140,
+  "row_count": 139,
   "rules": [
     "MSC13-C",
     "PRE31-C",
@@ -56,6 +56,14 @@
         "sqlite src/tokenize.c:515 MSC13-C"
       ],
       "note": "MSC13-C FP restated on its construct basis, no verdict change: some path reads the stored value before the next write or the end of its scope (MSC13-C/2026-10-07/disposition); see restate-kept-fp-msc13c-err34c-2026-12's manifest"
+    },
+    {
+      "by": "correction-pre31c-debug-arms-sqlite-2026-12",
+      "count": 1,
+      "keys": [
+        "sqlite src/vdbeaux.c:4314 PRE31-C"
+      ],
+      "note": "PRE31-C verdict corrected TP -> FP by correction-pre31c-debug-arms-sqlite-2026-12: the assert (or VVA_ONLY) sits in an #ifdef SQLITE_DEBUG or #ifndef NDEBUG block, where NDEBUG is never defined, so the argument is always evaluated exactly once; see that batch manifest notes"
     }
   ]
 }

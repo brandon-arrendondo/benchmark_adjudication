@@ -12,7 +12,7 @@
     "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
   },
   "submitted_at": "2026-12-07T12:45:27Z",
-  "row_count": 132,
+  "row_count": 126,
   "rules": [
     "PRE31-C"
   ],
@@ -21,5 +21,27 @@
     "TP": 127
   },
   "recheck": null,
-  "notes": "Wave-2 labels for PRE31-C keys in sqlite that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset and not at the default preset, in scope at the pinned commit and unlabeled. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/PRE31-C.md and principles P/key at the rulings commit named on each row, labeling each key by whether the rule is violated at it. Every compilable arm of the macro's own definition counts, including assert under NDEBUG and other arms that evaluate the argument zero times. An unproven call is a side effect: a call through a function pointer (sqlite's configured mutex methods, the loadable-extension API table, hash, comparison and hook methods), directly or through a project helper, is tagged call-side-effect-unproven with the callee the argument names, and a C or POSIX library call reached from the argument is tagged contract:stdlib_call_effects. A key whose argument has no side effect, or where no unsafe function-like macro receives the argument, is FP. No prior row is edited."
+  "notes": "Wave-2 labels for PRE31-C keys in sqlite that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset and not at the default preset, in scope at the pinned commit and unlabeled. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/PRE31-C.md and principles P/key at the rulings commit named on each row, labeling each key by whether the rule is violated at it. Every compilable arm of the macro's own definition counts, including assert under NDEBUG and other arms that evaluate the argument zero times. An unproven call is a side effect: a call through a function pointer (sqlite's configured mutex methods, the loadable-extension API table, hash, comparison and hook methods), directly or through a project helper, is tagged call-side-effect-unproven with the callee the argument names, and a C or POSIX library call reached from the argument is tagged contract:stdlib_call_effects. A key whose argument has no side effect, or where no unsafe function-like macro receives the argument, is FP. No prior row is edited.",
+  "superseded_rows": [
+    {
+      "by": "correction-pre31c-debug-arms-sqlite-2026-12",
+      "count": 5,
+      "keys": [
+        "sqlite ext/fts3/fts3_write.c:1938 PRE31-C",
+        "sqlite src/btmutex.c:164 PRE31-C",
+        "sqlite src/btmutex.c:165 PRE31-C",
+        "sqlite src/btree.c:5486 PRE31-C",
+        "sqlite src/btree.c:554 PRE31-C"
+      ],
+      "note": "PRE31-C verdict corrected TP -> FP by correction-pre31c-debug-arms-sqlite-2026-12: the assert (or VVA_ONLY) sits in an #ifdef SQLITE_DEBUG or #ifndef NDEBUG block, where NDEBUG is never defined, so the argument is always evaluated exactly once; see that batch manifest notes"
+    },
+    {
+      "by": "correction-pre31c-debug-arms-sqlite-2026-12",
+      "count": 1,
+      "keys": [
+        "sqlite src/alter.c:1181 PRE31-C"
+      ],
+      "note": "PRE31-C reason restated by correction-pre31c-debug-arms-sqlite-2026-12, verdict unchanged: testcase is live under SQLITE_COVERAGE_TEST or SQLITE_DEBUG at the pinned commit, not SQLITE_MUTATION_TEST; see that batch manifest notes"
+    }
+  ]
 }
