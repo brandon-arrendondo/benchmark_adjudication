@@ -1,0 +1,25 @@
+{
+  "batch_id": "wave2-b13-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3101",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "20a6d1a3f02abe2814b951ba6697dde43441be31",
+  "projects": [
+    "valkey"
+  ],
+  "codebase_commits": {
+    "valkey": "7f1dffedff6de73058b2c2a389422b6ecd56c8fb"
+  },
+  "submitted_at": "2026-12-09T13:39:53Z",
+  "row_count": 147,
+  "rules": [
+    "PRE31-C"
+  ],
+  "verdicts": {
+    "FP": 1,
+    "TP": 146
+  },
+  "recheck": null,
+  "notes": "Wave-2 labels for PRE31-C keys in valkey that aurora-lint 20a6d1a3f02abe2814b951ba6697dde43441be31 reports at the strict preset but not at the default preset, that are in scope at the pinned commit, and that are unlabeled. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/PRE31-C.md and principle P/key, at the rulings commit named on each row; each key is labeled by whether the rule is violated at it. Each build arm was judged on its own.\n\nvalkey's logging macros evaluate their arguments only when the level passes server.verbosity: serverLog in src/server.h, and dualChannelServerLog and replicaBioSaveServerLog, which wrap it. debugServerAssertWithInfo evaluates its arguments only when enable-debug-assert is set. An argument with a side effect passed to any of them is a violation.\n\nAn unproven call is a side effect at strict. That covers:\n- a C library call such as strerror;\n- a call through a function pointer: connGetLastError's conn->type->get_last_error, a connection type's get_type, getMonotonicUs under elapsedMs, and list->match under listSearchKey;\n- a library function with no definition in the scan, on the build arm that uses it: the RDMA and OpenSSL calls, and ntohs;\n- macOS SDK macros with no definition in the scan, on the __APPLE__ arm64 arm.\nconnGetInfo writes the caller's buffer through snprintf, a side effect.\n\nvalkey's own assert, from src/serverassert.h, evaluates its argument exactly once on every arm whatever NDEBUG says, so a key resting on it is FP. No prior row is edited."
+}
