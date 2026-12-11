@@ -2,7 +2,7 @@
 
 - **Rule text:** [DCL13-C at 98706f871dd6](https://github.com/cmu-sei/secure-coding-standards/blob/98706f871dd6/content/4.sei-cert-c-coding-standard/08.recommendations/06.declarations-and-initialization-dcl/15.dcl13-c.md) (see
   `rule-text-map.json`).
-- **Ruled:** 2026-09-30; 2026-10-07; amended 2026-12-04.
+- **Ruled:** 2026-09-30; 2026-10-07; amended 2026-12-04; 2026-12-11.
 - **Evidence:** private record `DCL13-C`, papers `5c1753a`.
 - **Our contributions:** this page's text at the pin includes changes
   from the maintainer's merged pull request 163 to
@@ -32,6 +32,26 @@
   is a finding in every preset. The oracle tags it `interface-fixed
   signature`, and default-preset scoring counts it as a false positive.
   Every other signature, public API included, is a finding.
+- **DCL13-C/2026-12-11/access-path, const qualifies the access path.**
+  `const` on a pointer parameter says what the function does through that
+  pointer, not that the memory is protected. So a pointer reached from the
+  parameter that leaves the declared pointee does not block the finding,
+  even where the body writes through it or passes it to a callee whose
+  parameter is not pointer-to-const. Two cases:
+  - The parameter variable is reassigned to point at another object, for
+    example one reached through a pointer member, and is then written
+    through or passed on.
+  - A cast that discards const steps past the declared pointee into other
+    memory in the same allocation, for example a wrapper's underlying object
+    stored right after the wrapper's own structure.
+  A cast that silently drops const is what the rule asks a developer to
+  notice, so it does not excuse the parameter. CERT's own text says so on
+  both counts. A changed pointer is "discarded once the function exits",
+  so only the pointed-to value is the concern. Casting away const to work
+  around a missing qualifier "violates EXP05-C", which reports the cast
+  itself (P/overlap). Writing to the declared
+  pointee itself, directly or through an alias into it, still counts as a
+  write under the form ruling.
 - **DCL13-C/2026-10-07/presets.** Default, strict and pedantic report the
   same form.
 
