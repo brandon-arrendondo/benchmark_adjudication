@@ -1,0 +1,25 @@
+{
+  "batch_id": "dcl13-b07-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3111",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "sqlite"
+  ],
+  "codebase_commits": {
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
+  },
+  "submitted_at": "2026-12-11T17:30:00Z",
+  "row_count": 146,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 7,
+    "TP": 139
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels for a frozen slice of the in-scope unlabeled DCL13-C keys that aurora-lint 2f33b800edd6c9e3e82c0f6b55f463da287df695 reports in sqlite (the keys are the same at the strict and default presets): the rest of ext/misc, ext/rbu, ext/recover, ext/repair, ext/rtree, ext/session and src/ alter.c through memdb.c. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/DCL13-C.md and principle P/key, at the rulings commit named on each row; each key is labeled by whether the rule is violated at it. Each build arm was judged on its own, and a reason names the arm when the key sits in only one.\n\nA write into the declared pointee makes a key FP: directly, through an alias into the pointee, by passing it to a callee whose parameter is not pointer-to-const, or by letting it outlive the call as a pointer to non-const. A write through a pointer member of the pointee is not a write to it (const is shallow). Under DCL13-C/2026-12-11/access-path, a parameter reassigned to another object (a duplicate made through a const parameter) or a const-dropping cast that reaches memory outside the declared pointee (an allocator header stored before the block) does not excuse the parameter.\n\nsqlite3ParseToplevel(p) yields p itself when there is no outer parse, and on the SQLITE_OMIT_TRIGGER arm. So a function that writes, or passes to a Parse * parameter, the Parse it returns writes its own parameter: FP. A no-op stub that shares its prototype with another arm's definition that writes the parameter is FP (shared prototype). Per-arm static definitions are judged alone.\n\nTP rows whose function is visibly assigned to a function-pointer slot carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`: sqlite3_vfs, sqlite3_io_methods, sqlite3_module and sqlite3_mem_methods initializers, built-in FuncDef entries, collation registrations, walker callbacks and method members. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
