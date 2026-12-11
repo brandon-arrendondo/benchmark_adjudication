@@ -1,0 +1,25 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-hostap-config-file-to-sae",
+  "work_item_ref": "benchmarking_db-3105",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "hostap"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
+  },
+  "submitted_at": "2026-12-11T13:35:57Z",
+  "row_count": 135,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 8,
+    "TP": 127
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels: the first slice of the in-scope unlabeled hostap DCL13-C keys that aurora-lint 2f33b800edd6c9e3e82c0f6b55f463da287df695 reports at the strict preset (the keys are identical at the default preset), sorted by (file, line): hostapd/config_file.c through src/common/sae.c. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout (clean, at its pin) and judged at strict under rulings/rules/DCL13-C.md, labeling each key by whether the rule is violated on its line (P/key): a key is TP when any pointer parameter of the function declared at that line could be const-qualified, whichever parameter the tool named.\n\nFP only where every pointer parameter on the key line is written: directly, through a local alias, or by being passed to a parameter that is not pointer-to-const. Every FP here is the same construct: a writable pointer into the parameter's string, obtained from os_strchr, is written through to split the string in place (a NUL byte stored through it).\n\nWrites through a pointer member of the pointee are not writes to it (const is shallow); most TP rows in this slice write only through members such as hapd->iface, hapd->conf, iface->conf, iface->bss[i], sta->sae and sae->tmp. TP rows whose function is visibly assigned to a function-pointer slot (a control-interface message callback, the FST send_action hook, an eloop timeout handler, wpa_auth_for_each_auth and hostapd_wps_for_each callbacks, and the wpa_auth set_key callback) carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. Each configuration arm was judged on its own; no arm changes a verdict in this slice. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
