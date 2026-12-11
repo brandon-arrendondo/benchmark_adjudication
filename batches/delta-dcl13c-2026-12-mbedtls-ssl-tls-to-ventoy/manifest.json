@@ -1,0 +1,35 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-mbedtls-ssl-tls-to-ventoy",
+  "work_item_ref": "benchmarking_db-3118",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "mbedtls",
+    "mosquitto",
+    "pureftpd",
+    "raylib",
+    "sel4",
+    "ventoy"
+  ],
+  "codebase_commits": {
+    "mbedtls": "068ff080b369adfac81509f9b57b2afabaf82dc5",
+    "mosquitto": "d3ee5c5ca62c0fa4983308c6fff558ee978e878c",
+    "pureftpd": "cc28bff52ca28e1d122a2142bf37f2dc578f4d3e",
+    "raylib": "962bbfc6bfbd7a5acd08e21314fcfa161003a589",
+    "sel4": "1326364bc9135d9445d936ebc01e38a402c1f4c6",
+    "ventoy": "7cbdc5cf69935bcf1f085ae67f40e70ea7e74bae"
+  },
+  "submitted_at": "2026-12-11T18:53:43Z",
+  "row_count": 101,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 4,
+    "TP": 97
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels for mbedtls (library/ssl_tls.c through library/x509write_crt.c), mosquitto, pureftpd, raylib, sel4 and ventoy: a slice of the in-scope unlabeled DCL13-C keys that aurora-lint 2f33b800e reports at the strict preset (the keys are identical at default), sorted by (project, file, line). Every key was read at source in the pinned checkouts (clean, at their pins) and judged at strict under rulings/rules/DCL13-C.md, including the 2026-12-04 amendment and the 2026-12-11 access-path and callee-contract rulings, labelling each key by whether the rule is violated on its line (P/key). FP only where the function writes the declared pointee directly, through a local alias, by passing the parameter, an alias of it or a pointer into or overlapping its pointee to a parameter that is not pointer-to-const or to an unknown callee, by storing it into a non-const pointer object, or by letting it or a pointer into its pointee outlive the call as a pointer to non-const; otherwise TP. A callee is judged by its prototype: passing the parameter only to pointer-to-const parameters is TP even where the callee keeps or hands back the pointer, unless a pointer handed back into the pointee is then written. A pointer reached entirely outside the declared pointee through a reassignment or a const-dropping cast does not excuse the parameter. A pointer in an untyped variadic slot counts as a write, except in a standard printf-family call with a string-literal format whose paired conversion is not %n. Writes through a pointer member of the pointee are not writes to it (const is shallow), unless that member can point back into the pointee. Each configuration arm is judged on its own; a callee whose prototype comes from a library header outside the pinned set, or from an older version of a pinned library in an arm the pinned headers do not govern, is unknown; the pinned set is each project's own dependency header set, and sel4 is judged in its x86-64 pc99 configuration where the include path selects a definition by architecture. Every non-static function was checked for alternative definitions behind a shared prototype (mbedtls *_ALT implementations and PSA driver entry points, mosquitto's client-library and broker definitions behind one header, per-architecture sel4 definitions); a linkable alternative that writes the parameter makes the key FP and the reason names it. A finding on a parameter whose pointee is already const-qualified, or on a parameter the function writes in the configuration arm that declares it, is a misfire and FP. TP rows whose function is visibly assigned, anywhere in the pinned tree, to a function-pointer slot, table entry or function-pointer argument carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
