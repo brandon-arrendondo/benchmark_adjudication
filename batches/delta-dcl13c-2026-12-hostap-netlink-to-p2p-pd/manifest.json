@@ -1,0 +1,25 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-hostap-netlink-to-p2p-pd",
+  "work_item_ref": "benchmarking_db-3107",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "hostap"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
+  },
+  "submitted_at": "2026-12-11T16:50:15Z",
+  "row_count": 135,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 4,
+    "TP": 131
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels: the third slice of the in-scope unlabeled hostap DCL13-C keys that aurora-lint 2f33b800edd6c9e3e82c0f6b55f463da287df695 reports at the strict preset (the keys are identical at the default preset), sorted by (file, line): src/drivers/netlink.c through src/p2p/p2p_pd.c. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout (clean, at its pin) and judged at strict under rulings/rules/DCL13-C.md, labeling each key by whether the rule is violated on its line (P/key): a key is TP when any pointer parameter of the function declared at that line could be const-qualified, whichever parameter the tool named. A callee from outside the pin counts as known only where the pinned benchmark header set declares it.\n\nMost TP rows read the parameter only, or write only through pointer members of the pointee (const is shallow). The EAP server method rows take struct wpabuf *respData and pass it only to eap_hdr_validate and other parameters that are const struct wpabuf *. FP rows write the pointee through a pointer into it that os_strstr returns, or share a prototype with another linkable backend definition that writes the parameter, which the reason names. For every non-static function, other definitions of the same name were searched for; a write in any linkable definition behind the shared prototype makes the row FP. Three phase 2 rows pass the parameter to wpabuf_set, whose data parameter is pointer-to-const but which stores the pointer, cast to u8 *, in a local struct wpabuf that inner method callbacks receive as non-const; those rows are TP at medium confidence, judged by the callee prototypes the parameter itself reaches. One row reaches a netlink message payload past the declared nlmsghdr header and cites DCL13-C/2026-12-11/access-path.\n\nTP rows whose function is visibly assigned to a function-pointer slot (EAP method init, check, process and init_for_reauth callbacks) carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. Each configuration arm was judged on its own, and a row whose function exists only in one arm names that arm. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
