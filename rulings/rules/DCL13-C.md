@@ -52,6 +52,19 @@
   itself (P/overlap). Writing to the declared
   pointee itself, directly or through an alias into it, still counts as a
   write under the form ruling.
+- **DCL13-C/2026-12-11/any-layout, a path that can reach the pointee.**
+  A pointer the function obtains from its parameter, through a member, a
+  chain of members, a lookup, or a walk over a collection, may on some
+  program state point back into the declared pointee itself, for example
+  a member that starts out pointing at an array embedded in the same
+  object, a parent or context pointer that is the object itself for a
+  top-level instance, or a list of objects that includes the parameter's
+  own. A write through such a pointer, or passing it to a parameter that
+  is not pointer-to-const, is a write to the pointee on that state, so
+  the finding is a false positive. The label's confidence is medium
+  unless the path always reaches the pointee. A path that can only ever
+  reach other objects is judged under the access-path and shallow
+  rulings instead.
 - **DCL13-C/2026-12-11/callee-contract, a callee is judged by its
   prototype.** A pointer-to-const parameter in a callee's prototype is that
   callee's statement that it does not write the pointee. When the function
