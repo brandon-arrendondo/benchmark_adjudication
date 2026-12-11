@@ -1,0 +1,25 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-hostap-ctrl-iface-to-wps-supplicant",
+  "work_item_ref": "benchmarking_db-3109",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "hostap"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
+  },
+  "submitted_at": "2026-12-11T19:03:03Z",
+  "row_count": 134,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 14,
+    "TP": 120
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels: the fifth and last slice of the in-scope unlabeled hostap DCL13-C keys that aurora-lint 2f33b800edd6c9e3e82c0f6b55f463da287df695 reports at the strict preset (the keys are identical at the default preset), sorted by (file, line): wpa_supplicant/ctrl_iface.c (from line 7986) through wpa_supplicant/wps_supplicant.c. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout (clean, at its pin) and judged at strict under rulings/rules/DCL13-C.md, labeling each key by whether the rule is violated on its line (P/key): a key is TP when any pointer parameter of the function declared at that line could be const-qualified, whichever parameter the tool named. Callee prototypes from outside the pin were taken from the project's pinned dependency set (hostap-linux-x86_64-4be7eb39).\n\nMost TP rows read the parameter only, pass it only to parameters that are pointer-to-const, or write only through pointer members of the pointee (const is shallow). Control-interface parsers that only read through a char * that os_strchr, os_strstr or strtoul hands back into *cmd are TP at medium confidence and cite DCL13-C/2026-12-11/callee-contract. Pointer members and member chains that can lead back to the parameter's own object (an interface's parent and p2pdev members, and the global P2P interface pointers and interface list) were checked at their initialisation sites; where a reassigned parameter or such a chain carries the declared pointee to a non-const parameter or a write, the row is FP at medium confidence. Three FP rows are command parsers that write a NUL byte through such a char *, and one writes through a const pointer into the pointee after casting the const away. Project logging wrappers (wpa_printf, wpa_msg, wpa_dbg) were treated as untyped variadic slots; no keyed parameter or pointer into its pointee reaches one. For every non-static function, other definitions of the same name were searched for; the only ones are empty static inline stubs.\n\nTP rows whose function is visibly assigned to a function-pointer slot, or passed as a function-pointer argument, carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. Each configuration arm was judged on its own, and a row whose function exists only in one arm names that arm. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
