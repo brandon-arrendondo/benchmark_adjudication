@@ -1,0 +1,27 @@
+{
+  "batch_id": "dcl13-b12-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3116",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "curl",
+    "lua"
+  ],
+  "codebase_commits": {
+    "curl": "3e198f75861cc2e12daf299689e145949dddd19b",
+    "lua": "40b76de2d77e66b70a9d4bf989c3f5340919973f"
+  },
+  "submitted_at": "2026-12-11T23:30:00Z",
+  "row_count": 102,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 6,
+    "TP": 96
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels for a frozen slice of the in-scope unlabeled DCL13-C keys that aurora-lint 2f33b800edd6c9e3e82c0f6b55f463da287df695 reports in curl (lib/ and src/) and lua (the root sources). Every key was read at source in the pinned checkout and judged at strict under rulings/rules/DCL13-C.md and principle P/key, at the rulings commit named on each row. Each key is labeled by whether the rule is violated at it. Each build arm was judged on its own, and a reason names the arm when the key sits in only one.\n\nA write into the declared pointee makes a key FP: directly, through an alias into the pointee, by passing it to a callee whose parameter is not pointer-to-const, or by letting it outlive the call as a pointer to non-const. A write through a pointer member of the pointee is not a write to it (const is shallow). A curl dynbuf's buffer, a tftp packet's data and a bitset's slot array are separately allocated, so a write through them is shallow.\n\nA call into a library whose headers the pinned benchmark header tree does not carry (nghttp2, nghttp3, ngtcp2) has an unknown prototype and counts as a write: FP at medium confidence. The same holds for the arm without HAVE_OPENSSL3 in the OpenSSL backend, which the pinned OpenSSL 3 headers do not govern. For the TLS backends, the session-reuse callbacks that share a callback type were read together; none of them writes its ALPN spec.\n\nTP rows whose function is visibly assigned to a function-pointer slot carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`: Curl_handler and Curl_cftype initializers, curl and library callback registrations, hash-clean criteria, and lua_Reader, lua_Alloc and Pfunc arguments. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
