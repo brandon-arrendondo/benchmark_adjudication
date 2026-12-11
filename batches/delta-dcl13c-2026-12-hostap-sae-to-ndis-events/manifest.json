@@ -1,0 +1,25 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-hostap-sae-to-ndis-events",
+  "work_item_ref": "benchmarking_db-3106",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "hostap"
+  ],
+  "codebase_commits": {
+    "hostap": "dcee60436390dd34731560657c4257c3b4c839a6"
+  },
+  "submitted_at": "2026-12-11T14:33:34Z",
+  "row_count": 135,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "TP": 126,
+    "FP": 9
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels: the second slice of the in-scope unlabeled hostap DCL13-C keys that aurora-lint 2f33b800edd6c9e3e82c0f6b55f463da287df695 reports at the strict preset (the keys are identical at the default preset), sorted by (file, line): src/common/sae.c through src/drivers/ndis_events.c. Scope was applied when the key set was cut. Every key was read at source in the pinned checkout (clean, at its pin) and judged at strict under rulings/rules/DCL13-C.md, labeling each key by whether the rule is violated on its line (P/key): a key is TP when any pointer parameter of the function declared at that line could be const-qualified, whichever parameter the tool named. A callee from outside the pin counts as known only where the pinned benchmark header set (OpenSSL, wolfSSL, libnl) declares it.\n\nMost TP rows read the parameter only, or write only through pointer members of the pointee (const is shallow). The nl80211 rows take struct nlattr * and read it through libnl's accessors, which all take const struct nlattr *; where a pointer into an attribute's payload (from nla_data or nla_for_each_nested) reaches nla_parse, nla_parse_nested or another parameter that is not pointer-to-const, that payload lies past the declared nlattr header, so under DCL13-C/2026-12-11/access-path it does not excuse the parameter; those rows cite that ruling. The crypto backend rows share prototypes in src/crypto/crypto.h with the other backend definitions (OpenSSL, wolfSSL, GnuTLS, Linux, Nettle, libtomcrypt, internal); a row is FP when any linkable definition behind the shared prototype writes the parameter, and the reason names that backend. Rows in the OPENSSL_IS_BORINGSSL arm cannot cite the pinned OpenSSL headers, because the pinned header set carries no BoringSSL headers; a parameter there that reaches a library callee is treated as passed to an unknown callee, which counts as a write.\n\nTP rows whose function is visibly assigned to a function-pointer slot (driver ops initializers, OpenSSL and wolfSSL callbacks, and an RSA_METHOD hook) carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. Each configuration arm was judged on its own, and a row whose function exists only in one arm names that arm. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
