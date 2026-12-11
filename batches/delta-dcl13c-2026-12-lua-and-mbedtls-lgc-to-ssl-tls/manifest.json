@@ -1,0 +1,27 @@
+{
+  "batch_id": "delta-dcl13c-2026-12-lua-and-mbedtls-lgc-to-ssl-tls",
+  "work_item_ref": "benchmarking_db-3117",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "lua",
+    "mbedtls"
+  ],
+  "codebase_commits": {
+    "lua": "40b76de2d77e66b70a9d4bf989c3f5340919973f",
+    "mbedtls": "068ff080b369adfac81509f9b57b2afabaf82dc5"
+  },
+  "submitted_at": "2026-12-11T17:27:20Z",
+  "row_count": 102,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "FP": 8,
+    "TP": 94
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels for lua (lgc.c through lvm.c) and mbedtls (library/bignum_core.c through library/ssl_tls.c): a slice of the in-scope unlabeled DCL13-C keys that aurora-lint 2f33b800e reports at the strict preset (the keys are identical at default), sorted by (project, file, line). Every key was read at source in the pinned checkouts (clean, at their pins) and judged at strict under rulings/rules/DCL13-C.md, including the 2026-12-04 amendment and the 2026-12-11 access-path ruling, labelling each key by whether the rule is violated on its line (P/key). FP only where the function writes the declared pointee directly, through a local alias, by passing the parameter, an alias of it or a pointer into or overlapping its pointee to a parameter that is not pointer-to-const or to an unknown callee, by storing it into a non-const pointer object, or by letting it or a pointer into its pointee outlive the call as a pointer to non-const; otherwise TP. A pointer reached entirely outside the declared pointee through a reassignment or a const-dropping cast does not excuse the parameter. A pointer in an untyped variadic slot counts as a write, except in a standard printf-family call with a string-literal format whose paired conversion is not %n. Writes through a pointer member of the pointee are not writes to it (const is shallow), unless that member can point back into the pointee. Each configuration arm is judged on its own; a callee whose prototype comes from a library header outside the pinned set, or from an older version of a pinned library in an arm the pinned headers do not govern, is unknown. Every non-static function was checked for alternative definitions behind a shared prototype (mbedtls *_ALT implementations and PSA driver entry points); a linkable alternative that writes the parameter makes the key FP and the reason names it. A finding on a parameter whose pointee is already const-qualified is a misfire and FP. TP rows whose function is visibly assigned to a function-pointer slot, table entry or function-pointer argument carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}

@@ -1,0 +1,35 @@
+{
+  "batch_id": "correction-dcl13c-callee-contract-sqlite-2026-12",
+  "work_item_ref": "benchmarking_db-3112",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "sqlite"
+  ],
+  "codebase_commits": {
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
+  },
+  "submitted_at": "2026-12-12T00:30:00Z",
+  "row_count": 1,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "TP": 1
+  },
+  "corrections": {
+    "TP_restated": 1
+  },
+  "recheck": {
+    "basis": "ruling",
+    "ruling": "DCL13-C/2026-12-11/callee-contract (rulings commit b4ef9586eb93dade01d2ba666b479027547bfe7b): a callee is judged by its prototype; a function that passes its parameter only to pointer-to-const parameters is TP even where the callee keeps, returns, stores or frees the pointer as non-const",
+    "selection": "census",
+    "reviewed": 1,
+    "flipped": 0,
+    "blind_to_prior_verdict": false,
+    "blind_to_diagnostic": false
+  },
+  "notes": "A RULING RESTATEMENT. DCL13-C/2026-12-11/callee-contract settles the question that an earlier DCL13-C batch (dcl13-b07-strict-2026-12) had left open, and labeled TP at medium confidence: whether a parameter whose only use is a callee's pointer-to-const parameter is excused when the callee keeps the pointer as non-const. Under the ruling a callee is judged by its prototype, so such a row is TP, at high confidence where nothing comes back to the function. selection: census of the rows in that batch labeled on that open question; there is one. The verdict is unchanged (TP); confidence goes from medium to high, and the row cites the ruling and its commit. The superseded row is named under superseded_rows in that batch's manifest. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
