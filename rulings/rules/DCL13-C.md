@@ -52,6 +52,28 @@
   itself (P/overlap). Writing to the declared
   pointee itself, directly or through an alias into it, still counts as a
   write under the form ruling.
+- **DCL13-C/2026-12-11/callee-contract, a callee is judged by its
+  prototype.** A pointer-to-const parameter in a callee's prototype is that
+  callee's statement that it does not write the pointee. When the function
+  passes its parameter only to such parameters, the finding stands even
+  where the callee itself keeps the pointer past the call, hands it back,
+  or stores it, as pointer to non-const, or later frees it. The callee's
+  cast that discards const is reported where it is written (EXP05-C,
+  P/overlap), and the outliving-the-call clause of the form ruling covers
+  what the function itself does, not what a callee does behind a
+  pointer-to-const parameter. The function's row becomes a write only if a
+  pointer to non-const that a callee hands back into the pointee is then
+  written through, or passed to a parameter that is not pointer-to-const
+  whose reachable definitions write it, by the function or anything it
+  calls. Three reasons:
+  - Adding const to the parameter compiles without a new cast, so the
+    signature the rule asks for is reachable as written.
+  - The C library has the same shape. strchr takes pointer to const and
+    returns pointer to non-const, and C23 made such functions preserve the
+    qualifier, which places the fault in the callee's interface rather than
+    in its callers.
+  - Releasing an object is not a write of its contents in common practice:
+    C++ permits delete through a pointer to const.
 - **DCL13-C/2026-10-07/presets.** Default, strict and pedantic report the
   same form.
 
