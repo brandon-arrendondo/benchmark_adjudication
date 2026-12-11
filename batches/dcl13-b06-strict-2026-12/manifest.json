@@ -1,0 +1,24 @@
+{
+  "batch_id": "dcl13-b06-strict-2026-12",
+  "work_item_ref": "benchmarking_db-3110",
+  "requested_by": "coordinator",
+  "adjudicator": "claude-opus-5.5",
+  "aurora_lint_version": "0.7.0",
+  "aurora_lint_sha": "2f33b800edd6c9e3e82c0f6b55f463da287df695",
+  "projects": [
+    "sqlite"
+  ],
+  "codebase_commits": {
+    "sqlite": "b1a73ba34d05b32007315e4065c6468cc638e3af"
+  },
+  "submitted_at": "2026-12-11T15:30:00Z",
+  "row_count": 146,
+  "rules": [
+    "DCL13-C"
+  ],
+  "verdicts": {
+    "TP": 146
+  },
+  "recheck": null,
+  "notes": "New DCL13-C labels for a frozen slice of the in-scope unlabeled DCL13-C keys that aurora-lint 2f33b800edd6c9e3e82c0f6b55f463da287df695 reports in sqlite (the keys are the same at the strict and default presets): ext/expert, ext/fts3, ext/fts5, ext/icu and part of ext/misc. Every key was read at source in the pinned checkout and judged at strict under rulings/rules/DCL13-C.md and principle P/key, at the rulings commit named on each row; each key is labeled by whether the rule is violated at it. Each build arm was judged on its own.\n\nA write through the parameter into its declared pointee would make a key FP: directly, through an alias into the pointee, by passing it to a callee whose parameter is not pointer-to-const (a call through a function pointer counts as an unknown callee), or by letting it outlive the call as a pointer to non-const. A write through a pointer member of the pointee is not a write to it (const is shallow). A callee prototype from outside the pin counts as known only where the pinned benchmark header tree carries it.\n\nThe VFS shims appendvfs, cksumvfs and tmstmpvfs keep the underlying file object right after the shim's own structure, in the same allocation, and reach it with ORIGFILE(p), a const-dropping cast past the declared sqlite3_file. Under DCL13-C/2026-12-11/access-path, an io method that reassigns its sqlite3_file * parameter to ORIGFILE(...) and passes only that pointer to the underlying method does not write the declared pointee, so it is TP; those rows cite that ruling and its rulings commit. The same shims' VFS methods only read pAppData (a pointer member) through ORIGVFS, and are TP too.\n\nTP rows whose function is visibly assigned to a function-pointer slot carry the provenance tag `oracle-tag: interface-fixed signature: fn-pointer slot`: sqlite3_module, sqlite3_vfs, sqlite3_io_methods and tokenizer-module initializers, callback arguments of sqlite3_create_function, sqlite3_create_collation(_v2), sqlite3Fts3ExprIterate and fts5ChunkIterate, and assignments to iterator method members. No prior row is edited. Counting basis: distinct (project, commit, file, line, rule) keys. No precision claim is made here."
+}
